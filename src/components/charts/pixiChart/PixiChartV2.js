@@ -6,6 +6,7 @@ import API from "../../API";
 import { LiquidityHeatmap, liquidityHeatMapConfig } from "./components/indicatorDrawFunctions";
 import DrawOrdersV2 from "./components/DrawOrdersV2";
 import DrawDepthSignals, { DEFAULT_DEPTH_SIGNAL_OPTIONS, DEPTH_SIGNAL_OPTION_FIELDS } from "./components/DrawDepthSignals";
+import DrawMajorRunnerMarkers from "./components/DrawMajorRunnerMarkers";
 import DrawDepthCues, { MAX_DEPTH_CUES } from "./components/DrawDepthCues";
 import { useDepthCueHistory } from "../hooks/useDepthCueHistory";
 import DrawSuperTrend from "../drawFunctions/DrawSuperTrend";
@@ -242,6 +243,20 @@ const PixiChartV2 = (props) => {
 			name: "Depth Cues",
 			enabled: true,
 			group: "depth",
+			instanceRef: null,
+		},
+		{
+			id: "majorChaserMarkers",
+			name: "Chasing bids / offers 10×",
+			enabled: true,
+			group: "movers",
+			instanceRef: null,
+		},
+		{
+			id: "majorRunnerMarkers",
+			name: "Retreating bids / offers 10×",
+			enabled: true,
+			group: "movers",
 			instanceRef: null,
 		},
 		{
@@ -701,6 +716,40 @@ const PixiChartV2 = (props) => {
 	useEffect(() => {
 		depthSignalsRef.current?.setOptions(depthSignalsIndicator?.options);
 	}, [depthSignalsIndicator?.options]);
+
+	const majorRunnerMarkersEnabled = indicators.find((ind) => ind.id === "majorRunnerMarkers")?.enabled;
+	useEffect(() => {
+		const chart = pixiDataRef.current;
+		if (!chart) return;
+		if (!majorRunnerMarkersEnabled) {
+			chart.draw();
+			return;
+		}
+		const markers = new DrawMajorRunnerMarkers(chart);
+		chart.registerDrawFn("majorRunnerMarkers", markers.draw.bind(markers));
+		chart.draw();
+		return () => {
+			chart.unregisterDrawFn("majorRunnerMarkers");
+			markers.cleanup();
+		};
+	}, [symbol.value, timeframe, isLoading, majorRunnerMarkersEnabled]);
+
+	const majorChaserMarkersEnabled = indicators.find((ind) => ind.id === "majorChaserMarkers")?.enabled;
+	useEffect(() => {
+		const chart = pixiDataRef.current;
+		if (!chart) return;
+		if (!majorChaserMarkersEnabled) {
+			chart.draw();
+			return;
+		}
+		const markers = new DrawMajorRunnerMarkers(chart, { kind: "chaser" });
+		chart.registerDrawFn("majorChaserMarkers", markers.draw.bind(markers));
+		chart.draw();
+		return () => {
+			chart.unregisterDrawFn("majorChaserMarkers");
+			markers.cleanup();
+		};
+	}, [symbol.value, timeframe, isLoading, majorChaserMarkersEnabled]);
 
 	// Saved cues for the loaded bars; live ones arrive on depthFlowMarker-{symbol} below
 	useDepthCueHistory({

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import API from "../../API";
+import { mapRunnerSides, mapChaserSides } from "./runnerSides";
 
 const timeframeToMs = (timeframe) => {
     if (typeof timeframe !== "string") {
@@ -42,6 +43,12 @@ const LIQUIDITY_MA_CONFIGS = [
     { valueField: "uberNearBelowPriceCancellationCountClose", targetField: "uberNearBelowPriceCancellationCountMA20" },
     { valueField: "majahChasahClose", targetField: "majahChasahMA20" },
     { valueField: "majahRunnahClose", targetField: "majahRunnahMA20" },
+    { valueField: "majahRunnahBidClose", targetField: "majahRunnahBidMA20" },
+    { valueField: "majahChasahBidClose", targetField: "majahChasahBidMA20" },
+    { valueField: "majahRunnahBidNegative", targetField: "majahRunnahBidMANegative" },
+    { valueField: "majahChasahAskNegative", targetField: "majahChasahAskMANegative" },
+    { valueField: "majahRunnahAskClose", targetField: "majahRunnahAskMA20" },
+    { valueField: "majahChasahAskClose", targetField: "majahChasahAskMA20" },
     { valueField: "nearAbovePriceCancellationCountClose", targetField: "nearAbovePriceCancellationCountMA20" },
     { valueField: "nearBelowPriceCancellationCountClose", targetField: "nearBelowPriceCancellationCountMA20" },
     { valueField: "farAbovePriceCancellationCountClose", targetField: "farAbovePriceCancellationCountMA20" },
@@ -59,7 +66,7 @@ const toNegativeValue = (value) => {
     return numeric === null ? null : -Math.abs(numeric);
 };
 
-const recalculateMovingAveragesForAllBars = (bars) => {
+export const recalculateMovingAveragesForAllBars = (bars) => {
     if (!Array.isArray(bars) || !bars.length) {
         return;
     }
@@ -88,7 +95,7 @@ const recalculateMovingAveragesForAllBars = (bars) => {
     });
 };
 
-const updateMovingAveragesForLatestBar = (bars) => {
+export const updateMovingAveragesForLatestBar = (bars) => {
     if (!Array.isArray(bars) || !bars.length) {
         return;
     }
@@ -126,17 +133,23 @@ const COUNT_FIELDS = [
     { key: "farBelowPriceCancellationCount", negative: true },
     { key: "majahChasah" },
     { key: "majahRunnah" },
+    { key: "majahRunnahBid" },
+    { key: "majahChasahBid" },
+    { key: "majahRunnahAsk" },
+    { key: "majahChasahAsk" },
 ];
 const LIQUIDITY_WINDOW_MS = 2000; // TD_service_lite services/rapi/util/liquidityWindow.js
 const MAX_CARRY_BACK_BARS = 50;
 const MAX_UNRESOLVED_WINDOWS = 10;
 
-const createCountWindowState = () => ({ unresolved: [], lastWindow: null, carried: new WeakSet() });
+export const createCountWindowState = () => ({ unresolved: [], lastWindow: null, carried: new WeakSet() });
 
 const setCountField = (bar, { key, negative }, value) => {
     bar[key] = value;
     bar[`${key}Close`] = value;
     if (negative) bar[`${key}Negative`] = toNegativeValue(value);
+    if (key.startsWith("majahRunnah")) Object.assign(bar, mapRunnerSides(bar));
+    if (key.startsWith("majahChasah")) Object.assign(bar, mapChaserSides(bar));
 };
 
 const hasCounts = (bar) => toNumericValue(bar?.majahChasah) !== null || toNumericValue(bar?.uberNearAbovePriceCancellationCount) !== null;
@@ -183,7 +196,7 @@ const findWindowBarIndex = (handler, bars, midpoint) => {
  * the window before, the carry-forward /API/tickbar-liquidity applies to history.
  * Returns true when a bar other than the last one changed, so the caller recalculates every moving average.
  */
-const accumulateCountWindow = (handler, liquidityData, state) => {
+export const accumulateCountWindow = (handler, liquidityData, state) => {
     const counts = {};
     COUNT_FIELDS.forEach(({ key }) => {
         const value = toNumericValue(liquidityData[key]);
@@ -321,6 +334,8 @@ const mapCompiledLiquidityMetrics = (bar) => {
         majahChasahClose: bar.majahChasah,
         majahRunnah: bar.majahRunnah,
         majahRunnahClose: bar.majahRunnah,
+        ...mapRunnerSides(bar),
+        ...mapChaserSides(bar),
     };
 };
 
@@ -338,6 +353,8 @@ const mapTickLiquidityMetrics = (bar) => {
         majahChasahClose: bar.majahChasah,
         majahRunnah: bar.majahRunnah,
         majahRunnahClose: bar.majahRunnah,
+        ...mapRunnerSides(bar),
+        ...mapChaserSides(bar),
         uberNearAbovePriceCancellationCount: bar.uberNearAbovePriceCancellationCount,
         uberNearAbovePriceCancellationCountClose: bar.uberNearAbovePriceCancellationCount,
         uberNearBelowPriceCancellationCount: bar.uberNearBelowPriceCancellationCount,
@@ -669,6 +686,10 @@ export const useLiquidityRatios = ({ symbol, Socket, pixiDataRef, enabled = true
                 farBelowPriceCancellationCount: liquidityData.farBelowPriceCancellationCount,
                 majahChasah: liquidityData.majahChasah,
                 majahRunnah: liquidityData.majahRunnah,
+                majahRunnahBid: liquidityData.majahRunnahBid,
+                majahChasahBid: liquidityData.majahChasahBid,
+                majahRunnahAsk: liquidityData.majahRunnahAsk,
+                majahChasahAsk: liquidityData.majahChasahAsk,
                 timestamp: Date.now(),
             };
 

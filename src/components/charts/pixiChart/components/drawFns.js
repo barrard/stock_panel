@@ -267,6 +267,8 @@ export const createHistogramDrawFn = ({ barColor = 0x00ffff, maField = null, maC
 };
 
 export const createDualHistogramDrawFn = ({
+    legacyField = null,
+    legacyColor = 0x9e9e9e,
     positiveField,
     negativeField,
     positiveColor = 0x00ff00,
@@ -320,6 +322,7 @@ export const createDualHistogramDrawFn = ({
 
         chart.slicedData.forEach((bar, i) => {
             const x = chart.xScale(i);
+            if (legacyField) drawBar(bar[legacyField], legacyColor, x);
             drawBar(bar[positiveField], positiveColor, x);
             drawBar(bar[negativeField], negativeColor, x);
         });
