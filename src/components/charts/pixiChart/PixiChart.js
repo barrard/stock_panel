@@ -1564,7 +1564,7 @@ export default function PixiChart({ Socket }) {
 
 	const mainChartProps = {
 		// candleData: candleData.spy1MinData,
-		height: 200,
+		height: 400,
 		// width: 600,
 		// spyLevelOne,
 		Socket,
@@ -1667,11 +1667,11 @@ export default function PixiChart({ Socket }) {
 												<Panel defaultSize={45} minSize={25}>
 													<PanelGroup orientation="vertical">
 														<Panel defaultSize={50} minSize={10} collapsible={true}>
-															<div className="chart-panel">{EmbeddedBacktestChartMemo}</div>
+															<div className="chart-panel">{SpyPanelMemo}</div>
 														</Panel>
 														<PanelResizeHandle className="resize-handle-h" />
 														<Panel defaultSize={50} minSize={10} collapsible={true}>
-															<div className="chart-panel">{SpyPanelMemo}</div>
+															<div className="chart-panel">{EmbeddedBacktestChartMemo}</div>
 														</Panel>
 													</PanelGroup>
 												</Panel>

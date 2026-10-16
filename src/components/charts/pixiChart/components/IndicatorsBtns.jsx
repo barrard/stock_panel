@@ -5,10 +5,27 @@ import { GiAirZigzag, GiHistogram, GiAmplitude } from "react-icons/gi";
 import { IoIosReorder } from "react-icons/io";
 import { CgReadme } from "react-icons/cg";
 import { AiOutlineTransaction, AiFillCloseCircle } from "react-icons/ai";
-import { MdLayers, MdTrendingUp, MdGraphicEq, MdSwapVert, MdBubbleChart } from "react-icons/md";
+import { MdLayers, MdTrendingUp, MdGraphicEq, MdSwapVert, MdBubbleChart, MdDirectionsRun } from "react-icons/md";
 import styled from "styled-components";
 import Input from "./Input";
 import ColorSchemeEditor from "./ColorSchemeEditor";
+
+// Related indicators share a group box in the toolbar. Runs of consecutive same-group indicators are boxed together.
+const INDICATOR_GROUPS = {
+    depth: { label: "Depth", color: "#4fc3f7", background: "rgba(79, 195, 247, 0.08)" },
+    movers: { label: "Chasing / retreating", color: "#ffb74d", background: "rgba(255, 183, 77, 0.08)" },
+};
+
+// [{ group, items }] runs of consecutive indicators with the same group (ungrouped ones are runs of their own)
+function groupRuns(list) {
+    const runs = [];
+    for (const indicator of list) {
+        const last = runs[runs.length - 1];
+        if (indicator.group && last?.group === indicator.group) last.items.push(indicator);
+        else runs.push({ group: indicator.group || null, items: [indicator] });
+    }
+    return runs;
+}
 
 const SineWavesIcon = ({ size = 24, stroke = "#fff" }) => (
     <svg
@@ -132,6 +149,9 @@ function IndicatorsBtns(props) {
         orders: <AiOutlineTransaction />,
         depthSignals: <MdLayers />,
         depthCues: <MdGraphicEq />,
+        // Running man: chasing runs right (toward price), retreating is mirrored to run left (away)
+        majorChaserMarkers: <MdDirectionsRun />,
+        majorRunnerMarkers: <MdDirectionsRun style={{ transform: "scaleX(-1)" }} />,
         exhaustionMarkers: <MdSwapVert />,
         avgTradeMarkers: <MdBubbleChart />,
         pivotLines: <IoIosReorder />,
@@ -141,6 +161,44 @@ function IndicatorsBtns(props) {
         trendlines: <MdTrendingUp />,
         movingAverages: <SineWavesIcon />,
     };
+
+    // One indicator toggle; groupColor tints the icon when it sits in a group box
+    function renderIndicatorBtn(indicator, groupColor) {
+        const icon = iconMap[indicator.id] || <GiHistogram />;
+
+        return (
+            <div
+                key={indicator.id}
+                className="col-auto"
+                onTouchStart={(e) => startLongPress(indicator, e.currentTarget)}
+                onTouchEnd={clearLongPressTimer}
+                onTouchCancel={clearLongPressTimer}
+                onMouseDown={(e) => {
+                    if (e.button === 0) startLongPress(indicator, e.currentTarget);
+                }}
+                onMouseUp={clearLongPressTimer}
+                onMouseLeave={clearLongPressTimer}
+            >
+                <IconButton
+                    borderColor={indicator.enabled ? "green" : false}
+                    title={indicator.name}
+                    onClick={() => {
+                        if (suppressNextClickRef.current) {
+                            suppressNextClickRef.current = false;
+                            return;
+                        }
+                        toggleIndicator(indicator.id);
+                    }}
+                    onContextMenu={(e) => {
+                        e.preventDefault();
+                        openOptions(indicator, e.currentTarget);
+                    }}
+                    color={groupColor}
+                    rIcon={icon}
+                />
+            </div>
+        );
+    }
 
     // Render data-driven buttons
     if (isDataDriven) {
@@ -158,42 +216,26 @@ function IndicatorsBtns(props) {
                     />,
                     document.body
                 )}
-                {indicators.map((indicator) => {
-                    // Check if indicator should be shown for current timeframe
-                    const shouldShow = !indicator.shouldEnable || indicator.shouldEnable(timeframe);
-                    if (!shouldShow) return null;
-
-                    const icon = iconMap[indicator.id] || <GiHistogram />;
-
+                {groupRuns(indicators.filter((indicator) => !indicator.shouldEnable || indicator.shouldEnable(timeframe))).map((run) => {
+                    const group = run.group && INDICATOR_GROUPS[run.group];
+                    if (!group) return run.items.map((indicator) => renderIndicatorBtn(indicator));
                     return (
                         <div
-                            key={indicator.id}
+                            key={`group-${run.group}-${run.items[0].id}`}
                             className="col-auto"
-                            onTouchStart={(e) => startLongPress(indicator, e.currentTarget)}
-                            onTouchEnd={clearLongPressTimer}
-                            onTouchCancel={clearLongPressTimer}
-                            onMouseDown={(e) => {
-                                if (e.button === 0) startLongPress(indicator, e.currentTarget);
+                            title={group.label}
+                            style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "2px",
+                                border: `1px solid ${group.color}`,
+                                borderRadius: "10px",
+                                padding: "0 2px",
+                                margin: "0 2px",
+                                background: group.background,
                             }}
-                            onMouseUp={clearLongPressTimer}
-                            onMouseLeave={clearLongPressTimer}
                         >
-                            <IconButton
-                                borderColor={indicator.enabled ? "green" : false}
-                                title={indicator.name}
-                                onClick={() => {
-                                    if (suppressNextClickRef.current) {
-                                        suppressNextClickRef.current = false;
-                                        return;
-                                    }
-                                    toggleIndicator(indicator.id);
-                                }}
-                                onContextMenu={(e) => {
-                                    e.preventDefault();
-                                    openOptions(indicator, e.currentTarget);
-                                }}
-                                rIcon={icon}
-                            />
+                            {run.items.map((indicator) => renderIndicatorBtn(indicator, group.color))}
                         </div>
                     );
                 })}

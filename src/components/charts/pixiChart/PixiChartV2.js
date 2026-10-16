@@ -229,6 +229,7 @@ const PixiChartV2 = (props) => {
 			id: "depthSignals",
 			name: "Depth Signals",
 			enabled: true,
+			group: "depth",
 			instanceRef: null,
 			options: {
 				...DEFAULT_DEPTH_SIGNAL_OPTIONS,
@@ -240,6 +241,7 @@ const PixiChartV2 = (props) => {
 			id: "depthCues",
 			name: "Depth Cues",
 			enabled: true,
+			group: "depth",
 			instanceRef: null,
 		},
 		{

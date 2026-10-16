@@ -363,6 +363,8 @@ const SpyChart = (props) => {
                     tickSize={tickSize}
                     barSizeMs={frameMs}
                     barLabel="start"
+                    // Same margins as the futures chart; the 50px right margin also sizes the axis/crosshair text to match
+                    margin={{ top: 50, right: 50, left: 0, bottom: 40 }}
                 />
             )}
         </>

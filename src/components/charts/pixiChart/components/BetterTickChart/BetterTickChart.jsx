@@ -348,6 +348,7 @@ const BetterTickChart = (props) => {
             id: "depthSignals",
             name: "Depth Signals",
             enabled: true,
+            group: "depth",
             instanceRef: null,
             options: {
                 ...DEFAULT_DEPTH_SIGNAL_OPTIONS,
@@ -359,6 +360,7 @@ const BetterTickChart = (props) => {
             id: "depthCues",
             name: "Depth Cues",
             enabled: true,
+            group: "depth",
             instanceRef: null,
         },
         // Tick analysis markers (DrawBetterTickMarkers), split so the busier PRO/AM ones can be hidden

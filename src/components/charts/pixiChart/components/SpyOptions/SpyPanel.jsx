@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import styled from "styled-components";
+import { GiPerspectiveDiceSixFacesRandom, GiScales, GiAmplitude } from "react-icons/gi";
+import { MdShowChart, MdFormatAlignJustify } from "react-icons/md";
 import { eastCoastTime } from "../../../../../indicators/indicatorHelpers/IsMarketOpen";
 import SpyChart, { defaultSpyIndicators } from "./SpyChart";
 
@@ -11,17 +13,36 @@ const TIMEFRAMES = [
     { value: "spy30MinData", label: "30M" },
 ];
 
-const ToolbarLabel = styled.span`
-    color: #888;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-right: 4px;
+// Icon-only indicator toggles; the full name shows on hover
+const INDICATOR_ICONS = {
+    monteCarlo: <GiPerspectiveDiceSixFacesRandom />,
+    strikes: <MdFormatAlignJustify />,
+    movingAverages: <MdShowChart />,
+    vwap: <GiScales />,
+    fibonacci: <GiAmplitude />,
+};
+
+// Joined segmented box for the timeframe buttons
+const SegmentGroup = styled.div`
+    display: flex;
+    border: 1px solid #444;
+    border-radius: 3px;
+    overflow: hidden;
+
+    & > button {
+        border: none;
+        border-radius: 0;
+    }
+    & > button + button {
+        border-left: 1px solid #444;
+    }
 `;
 
 const ToolbarButton = styled.button`
-    padding: 4px 10px;
-    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    padding: ${(props) => (props.$icon ? "3px 5px" : "3px 7px")};
+    font-size: ${(props) => (props.$icon ? "14px" : "11px")};
     font-weight: 500;
     line-height: 1.1;
     white-space: nowrap;
@@ -120,15 +141,15 @@ export default function SpyPanel({ Socket, height = 300 }) {
 
     return (
         <>
-            <div className="platform-toolbar row">
-                <div className="toolbar-group">
-                    <ToolbarLabel>SPY</ToolbarLabel>
+            {/* No bootstrap "row": its children go 100% wide, which stacked every group on its own line */}
+            <div className="platform-toolbar" style={{ flexWrap: "wrap", rowGap: "4px" }}>
+                <SegmentGroup>
                     {TIMEFRAMES.map((tf) => (
                         <ToolbarButton key={tf.value} active={timeframe === tf.value} onClick={() => setTimeframe(tf.value)}>
                             {tf.label}
                         </ToolbarButton>
                     ))}
-                </div>
+                </SegmentGroup>
 
                 <div className="toolbar-divider" />
 
@@ -138,9 +159,11 @@ export default function SpyPanel({ Socket, height = 300 }) {
                             key={indicator.id}
                             active={indicator.enabled}
                             activeColor="#16a34a"
+                            $icon={Boolean(INDICATOR_ICONS[indicator.id])}
+                            title={indicator.name}
                             onClick={() => toggleIndicator(indicator.id)}
                         >
-                            {indicator.name}
+                            {INDICATOR_ICONS[indicator.id] || indicator.name}
                         </ToolbarButton>
                     ))}
                 </div>
