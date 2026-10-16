@@ -1,7 +1,7 @@
 import { Container, Graphics, Text, TextStyle } from "pixi.js";
 import { findVisibleBarIndex } from "./barTimeLookup";
 
-// Real-time depth cues (server DepthFlowSonifier, 250ms) drawn at the price they fired.
+// Real-time depth cues (server DepthFlowSonifier, 2s window ranked against days of history) drawn at the price they fired.
 // Bullish cues (bid support, ask pulled) sit below price, bearish (ask pressure, bid pulled) above.
 // Support = filled diamond, pull = outlined diamond (depth signals use circles, so the two read apart). Size grows with level (L1-L3).
 
@@ -73,7 +73,14 @@ export default class DrawDepthCues {
 
 	drawTooltip(marker) {
 		const { cue } = marker;
-		const ratio = Number.isFinite(Number(cue.ratio)) ? ` (${Number(cue.ratio).toFixed(1)}x normal)` : "";
+		// pct = percentile vs the server's long-run history; older saved cues only have ratio
+		const pct = cue.pct != null && Number.isFinite(Number(cue.pct)) ? Number(cue.pct) : null;
+		const ratio =
+			pct != null
+				? ` (top ${Math.max(0.1, 100 - pct).toFixed(1)}%)`
+				: Number.isFinite(Number(cue.ratio))
+					? ` (${Number(cue.ratio).toFixed(1)}x normal)`
+					: "";
 		const count = marker.count > 1 ? `\n${marker.count} cues in this bar` : "";
 		const text = new Text(
 			`${cue.style.label} L${cue.strength}${ratio}\n@ ${cue.price}\n${new Date(cue.timestamp).toLocaleTimeString()}${count}`,
