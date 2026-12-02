@@ -8,7 +8,7 @@ import API from "./API.js";
 import OptionsChart from "./charts/OptionsChart.js";
 import Switch from "react-switch";
 import { saveAs } from "file-saver";
-import * as XLSX from "xlsx/xlsx";
+import * as XLSX from "xlsx";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
     faFileExcel,
