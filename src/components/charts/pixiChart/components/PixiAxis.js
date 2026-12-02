@@ -1,4 +1,5 @@
 import { Graphics, Container, Rectangle, Text, TextMetrics, TextStyle } from "pixi.js";
+import { getLabelFontSize } from "../../chartLabelSizing";
 
 export default class PixiAxis {
     constructor({ chart, type, scale, values, valueAccessor = (v) => v, valueFinder, maxTicks, tickSize, dragScale = false }) {
@@ -16,7 +17,12 @@ export default class PixiAxis {
         // Allow per-axis overrides while preserving margin-based defaults.
         const axisFontSizes = this.chart.options?.axisFontSizes || {};
         const margin = this.chart.margin || this.chart.options?.margin || {};
-        const fontSize = axisFontSizes[this.type] ?? this.calculateFontSize(margin);
+        // GenericDataHandler charts use the shared label sizing (scaled, margin-independent);
+        // older DataHandler charts keep the margin-based sizing.
+        this.usesLabelSizing = this.chart.usesLabelSizing === true;
+        const fontSize = this.usesLabelSizing
+            ? getLabelFontSize(this.chart.options, axisFontSizes[this.type])
+            : axisFontSizes[this.type] ?? this.calculateFontSize(margin);
 
         this.textStyle = new TextStyle({
             fontFamily: "Arial",
@@ -196,12 +202,12 @@ export default class PixiAxis {
                 const margin = this.chart.margin || this.chart.options?.margin || {};
                 if (this.type === "y") {
                     // Scale X offset based on right margin (base: 100 -> 20px, min: 50 -> 10px)
-                    const xOffset = Math.max(5, (margin.right || 100) * 0.2);
+                    const xOffset = this.usesLabelSizing ? 8 : Math.max(5, (margin.right || 100) * 0.2);
                     priceTxtLabel.x = xOffset;
                     priceTxtLabel.anchor.x = 0; // Left-align the text
                 } else {
                     // Scale Y offset based on bottom margin (base: 40 -> 10px, min: 15 -> 4px)
-                    const yOffset = Math.max(3, (margin.bottom || 40) * 0.25);
+                    const yOffset = this.usesLabelSizing ? 8 : Math.max(3, (margin.bottom || 40) * 0.25);
                     priceTxtLabel[oppositeAxis] = yOffset;
                 }
 

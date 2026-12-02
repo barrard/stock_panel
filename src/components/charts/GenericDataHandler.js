@@ -5,6 +5,7 @@ import { Graphics, Container, Rectangle, Text, TextMetrics, TextStyle, utils } f
 import Indicator from "./pixiChart/components/Indicator";
 import { drawVolume, drawLine, drawVolumeLines, calculateMovingAverage, drawOHLC } from "./pixiChart/components/drawFns.js";
 import PixiAxis from "./pixiChart/components/PixiAxis";
+import { getLabelFontSize } from "./chartLabelSizing";
 import { timeScaleValues, priceScaleValues, compileOrders, currencyFormatter } from "./pixiChart/components/utils.js";
 
 export default class GenericDataHandler {
@@ -36,6 +37,7 @@ export default class GenericDataHandler {
         this.name = name;
         this.lowerIndicators = lowerIndicators;
         this.options = options;
+        this.usesLabelSizing = true; // PixiAxis: use shared scaled label sizing (chartLabelSizing.js)
         this.loadMoreData = loadMoreData;
         this.ohlcDatas = ohlcDatas;
         this.pixiApp = pixiApp;
@@ -179,20 +181,9 @@ export default class GenericDataHandler {
     }
 
     calculateCrosshairFontSize() {
-        // Scale font size based on average of right and bottom margins
-        const rightMargin = this.margin.right || 100;
-        const bottomMargin = this.margin.bottom || 40;
-
-        // Average the scaling factors from both margins
-        const rightScale = rightMargin / 100; // base 100 -> 1.0
-        const bottomScale = bottomMargin / 40; // base 40 -> 1.0
-        const avgScale = (rightScale + bottomScale) / 2;
-
-        // Base font size is 14, scale it
-        const scaledSize = 14 * avgScale;
-
-        // Clamp between 10 and 16
-        return Math.max(10, Math.min(16, scaledSize));
+        // Fixed size (options.labelFontSize * options.labelFontScale), independent of margins.
+        // GenericPixiChart grows the margins to fit it.
+        return getLabelFontSize(this.options);
     }
 
     calculateLabelPadding() {

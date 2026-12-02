@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState } from "react";
 import * as PIXI from "pixi.js";
 import GenericDataHandler from "./GenericDataHandler";
+import { getLabelMargin } from "./chartLabelSizing";
 import { TICKS } from "../../indicators/indicatorHelpers/TICKS";
 
 const RESIZE_SETTLE_DELAY_MS = 150;
@@ -39,7 +40,7 @@ export default function GenericPixiChart({
     fitContainerHeight = false,
     options = { chartType: "candlestick" },
     lowerIndicators = [],
-    margin = { top: 50, right: 100, left: 0, bottom: 40 },
+    margin: marginProp = { top: 50, right: 100, left: 0, bottom: 40 },
     loadMoreData = () => {},
     onTimeRangeChange = null, // Optional callback for time range changes
     isLoading = false, // Loading state for data fetching
@@ -60,6 +61,8 @@ export default function GenericPixiChart({
     const tickLookup = TICKS();
     const resolvedTickSize = tickSize ?? tickLookup?.[symbol];
     tickSize = resolvedTickSize && resolvedTickSize > 0 ? resolvedTickSize : 0.01;
+    // Widen right/bottom margins so the scaled axis + crosshair labels fit
+    const margin = getLabelMargin(marginProp, options);
     // Use provided refs or create them if not provided
     const PixiAppRef = useRef();
     const PixiChartRef = useRef();

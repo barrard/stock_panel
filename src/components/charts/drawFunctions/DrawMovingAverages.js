@@ -42,7 +42,7 @@ export default class DrawMovingAverages {
     cleanup() {
         if (this.maContainer) {
             this.pixiDataRef?.current?.removeFromLayer?.(this.layer, this.maContainer);
-            this.maContainer.destroy({ children: true });
+            if (!this.maContainer.destroyed) this.maContainer.destroy({ children: true });
             this.maContainer = null;
         }
     }
@@ -147,8 +147,11 @@ export default class DrawMovingAverages {
      */
     drawAll() {
         if (!this.maContainer) {
-            return;
+            return; // cleaned up
         }
+        // A chart resize runs clearStage(), which destroys every layer along with our
+        // container, then re-inits fresh layers - rebuild onto those.
+        if (this.maContainer.destroyed) this.initContainer();
 
         // Update local OHLC reference in case GenericDataHandler swapped arrays
         if (this.pixiDataRef?.current?.ohlcDatas && this.ohlcData !== this.pixiDataRef.current.ohlcDatas) {

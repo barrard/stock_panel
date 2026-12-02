@@ -51,7 +51,7 @@ export default class DrawVWAP {
     cleanup() {
         if (this.container) {
             this.pixiDataRef?.current?.removeFromLayer?.(this.layer, this.container);
-            this.container.destroy({ children: true });
+            if (!this.container.destroyed) this.container.destroy({ children: true });
             this.container = null;
             this.gfx = null;
         }
@@ -202,7 +202,10 @@ export default class DrawVWAP {
     }
 
     drawAll() {
-        if (!this.container || !this.gfx) return;
+        if (!this.container || !this.gfx) return; // cleaned up
+        // A chart resize runs clearStage(), which destroys every layer along with our
+        // container, then re-inits fresh layers - rebuild onto those.
+        if (this.container.destroyed) this.initContainer();
 
         if (this.pixiDataRef?.current?.ohlcDatas && this.ohlcData !== this.pixiDataRef.current.ohlcDatas) {
             this.ohlcData = this.pixiDataRef.current.ohlcDatas;
