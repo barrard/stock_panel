@@ -7,6 +7,9 @@ import { findVisibleBarIndex } from "./barTimeLookup";
 
 // History comes from saved cues (useDepthCueHistory), ~10 a minute, so this holds about a day and a half
 export const MAX_DEPTH_CUES = 20000;
+export const DEFAULT_DEPTH_CUE_OPTIONS = { minPercentile: 0 };
+
+const normalizeMinPercentile = (value) => Math.max(0, Math.min(99.9, Number(value) || 0));
 
 const CUE_STYLE = {
 	depth_bid_support: { label: "Bid support", direction: 1, color: 0x00c853, filled: true },
@@ -36,6 +39,7 @@ export default class DrawDepthCues {
 		this.chart = chart;
 		this.maxCues = options.maxCues ?? MAX_DEPTH_CUES;
 		this.minStrength = options.minStrength ?? 1;
+		this.minPercentile = normalizeMinPercentile(options.minPercentile);
 		this.cues = [];
 		this.graphics = new Graphics();
 		this.labelContainer = new Container();
@@ -46,6 +50,11 @@ export default class DrawDepthCues {
 
 	setMinStrength(minStrength) {
 		this.minStrength = minStrength;
+		this.draw();
+	}
+
+	setOptions(options = {}) {
+		if (options.minPercentile !== undefined) this.minPercentile = normalizeMinPercentile(options.minPercentile);
 		this.draw();
 	}
 
@@ -117,6 +126,8 @@ export default class DrawDepthCues {
 		const groups = new Map();
 		for (const cue of this.cues) {
 			if (cue.strength < this.minStrength) continue;
+			// Unranked legacy/cold-start cues remain visible only when percentile filtering is off.
+			if (this.minPercentile > 0 && (cue.pct == null || !Number.isFinite(Number(cue.pct)) || Number(cue.pct) < this.minPercentile)) continue;
 			const index = findVisibleBarIndex(this.chart, cue.timestamp);
 			if (index < 0) continue;
 			const key = `${index}:${cue.type}`;

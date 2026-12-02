@@ -7,7 +7,7 @@ import { LiquidityHeatmap, liquidityHeatMapConfig } from "./components/indicator
 import DrawOrdersV2 from "./components/DrawOrdersV2";
 import DrawDepthSignals, { DEFAULT_DEPTH_SIGNAL_OPTIONS, DEPTH_SIGNAL_OPTION_FIELDS } from "./components/DrawDepthSignals";
 import DrawMajorRunnerMarkers from "./components/DrawMajorRunnerMarkers";
-import DrawDepthCues, { MAX_DEPTH_CUES } from "./components/DrawDepthCues";
+import DrawDepthCues, { MAX_DEPTH_CUES, DEFAULT_DEPTH_CUE_OPTIONS } from "./components/DrawDepthCues";
 import { useDepthCueHistory } from "../hooks/useDepthCueHistory";
 import DrawSuperTrend from "../drawFunctions/DrawSuperTrend";
 import DrawVolumeProfile from "../drawFunctions/DrawVolumeProfile";
@@ -246,6 +246,7 @@ const PixiChartV2 = (props) => {
 			enabled: true,
 			group: "depth",
 			instanceRef: null,
+			options: { ...DEFAULT_DEPTH_CUE_OPTIONS, ...loadSavedIndicatorOptions("depthCues") },
 		},
 		{
 			id: "majorChaserMarkers",
@@ -311,7 +312,7 @@ const PixiChartV2 = (props) => {
 							: { ...ind.options, ...newOptions },
 					};
 
-					if (EXTREMA_INDICATOR_IDS.includes(indicatorId) || indicatorId === "depthSignals" || indicatorId === "volumeProfile") {
+					if (EXTREMA_INDICATOR_IDS.includes(indicatorId) || indicatorId === "depthSignals" || indicatorId === "depthCues" || indicatorId === "volumeProfile") {
 						saveIndicatorOptions(indicatorId, updatedIndicator.options);
 					}
 
@@ -799,7 +800,7 @@ const PixiChartV2 = (props) => {
 		}
 
 		depthCuesRef.current?.cleanup?.();
-		const depthCues = new DrawDepthCues(pixiData, { minStrength: depthCueMinStrength });
+		const depthCues = new DrawDepthCues(pixiData, { ...depthCuesIndicator.options, minStrength: depthCueMinStrength });
 		depthCuesRef.current = depthCues;
 		depthCues.setCues(pendingDepthCuesRef.current);
 		pixiData.registerDrawFn("depthCues", depthCues.draw.bind(depthCues));
@@ -818,6 +819,10 @@ const PixiChartV2 = (props) => {
 	useEffect(() => {
 		depthCuesRef.current?.setMinStrength(depthCueMinStrength);
 	}, [depthCueMinStrength]);
+
+	useEffect(() => {
+		depthCuesRef.current?.setOptions(depthCuesIndicator?.options);
+	}, [depthCuesIndicator?.options]);
 
 	// Update timeframe state when barType or barTypePeriod changes
 	useEffect(() => {

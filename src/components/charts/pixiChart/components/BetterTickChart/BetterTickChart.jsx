@@ -12,7 +12,7 @@ import { useDepthSummaryBars } from "../../../hooks/useDepthSummaryBars";
 import { LiquidityHeatmap, liquidityHeatMapConfig } from "../indicatorDrawFunctions";
 import DrawOrdersV2 from "../DrawOrdersV2";
 import DrawDepthSignals, { DEFAULT_DEPTH_SIGNAL_OPTIONS, DEPTH_SIGNAL_OPTION_FIELDS } from "../DrawDepthSignals";
-import DrawDepthCues, { MAX_DEPTH_CUES } from "../DrawDepthCues";
+import DrawDepthCues, { MAX_DEPTH_CUES, DEFAULT_DEPTH_CUE_OPTIONS } from "../DrawDepthCues";
 import { useDepthCueHistory } from "../../../hooks/useDepthCueHistory";
 import DrawSuperTrend from "../../../drawFunctions/DrawSuperTrend";
 import DrawExtremaAnalysis from "../../../drawFunctions/DrawExtremaAnalysis";
@@ -362,6 +362,7 @@ const BetterTickChart = (props) => {
             enabled: true,
             group: "depth",
             instanceRef: null,
+            options: { ...DEFAULT_DEPTH_CUE_OPTIONS, ...loadSavedIndicatorOptions("depthCues") },
         },
         // Tick analysis markers (DrawBetterTickMarkers), split so the busier PRO/AM ones can be hidden
         {
@@ -400,7 +401,7 @@ const BetterTickChart = (props) => {
                         options: { ...ind.options, ...newOptions },
                     };
 
-                    if (EXTREMA_INDICATOR_IDS.includes(indicatorId) || indicatorId === "depthSignals") {
+                    if (EXTREMA_INDICATOR_IDS.includes(indicatorId) || indicatorId === "depthSignals" || indicatorId === "depthCues") {
                         saveIndicatorOptions(indicatorId, updatedIndicator.options);
                     }
 
@@ -702,7 +703,7 @@ const BetterTickChart = (props) => {
         }
 
         depthCuesDrawRef.current?.cleanup?.();
-        const instance = new DrawDepthCues(pixiData, { minStrength: depthCueMinStrength });
+        const instance = new DrawDepthCues(pixiData, { ...depthCuesIndicator.options, minStrength: depthCueMinStrength });
         depthCuesDrawRef.current = instance;
         instance.setCues(pendingDepthCuesRef.current);
         pixiData.registerDrawFn("depthCues", instance.draw.bind(instance));
@@ -721,6 +722,10 @@ const BetterTickChart = (props) => {
     useEffect(() => {
         depthCuesDrawRef.current?.setMinStrength(depthCueMinStrength);
     }, [depthCueMinStrength]);
+
+    useEffect(() => {
+        depthCuesDrawRef.current?.setOptions(depthCuesIndicator?.options);
+    }, [depthCuesIndicator?.options]);
 
     useEffect(() => {
         pendingDepthCuesRef.current = [];

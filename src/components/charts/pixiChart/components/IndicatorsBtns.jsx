@@ -424,12 +424,43 @@ function GenericOptions({ indicator, tempOptions, setTempOptions }) {
     );
 }
 
-function OptionsContent({ indicator, tempOptions, setTempOptions, onColorSchemeChange }) {
+function OptionsContent({ indicator, tempOptions, setTempOptions, onColorSchemeChange, updateIndicatorOptions }) {
     if (!indicator || !indicator.options) {
         return <div>No options available</div>;
     }
 
     switch (indicator.id) {
+        case "depthCues": {
+            const minPercentile = Number(tempOptions.minPercentile) || 0;
+            return (
+                <div style={{ margin: "10px", color: "#ddd" }}>
+                    <label style={{ display: "block" }}>
+                        Minimum percentile: <strong>{minPercentile === 0 ? "All" : `p${minPercentile.toFixed(1)}+ (top ${(100 - minPercentile).toFixed(1)}%)`}</strong>
+                        <input
+                            aria-label="Depth Cues minimum percentile"
+                            aria-valuetext={minPercentile === 0 ? "All cues" : `Percentile ${minPercentile.toFixed(1)} and above`}
+                            type="range"
+                            min={0}
+                            max={99.9}
+                            step={0.1}
+                            value={minPercentile}
+                            onChange={(event) => {
+                                const options = { ...tempOptions, minPercentile: Number(event.target.value) };
+                                setTempOptions(options);
+                                updateIndicatorOptions?.(indicator.id, options);
+                            }}
+                            style={{ display: "block", width: "100%", marginTop: "12px" }}
+                        />
+                    </label>
+                    <p style={{ fontSize: "12px", marginTop: "12px" }}>
+                        Updates existing and incoming markers immediately and saves automatically. Try p99 to show only cues ranked in the top 1%.
+                    </p>
+                    <p style={{ fontSize: "12px" }}>
+                        Rank compares activity across sessions, including regular and overnight hours. Cues without a saved percentile appear only at All. The Sound minimum strength filter also applies.
+                    </p>
+                </div>
+            );
+        }
         case "liquidityHeatmap":
             return (
                 <div>
@@ -524,6 +555,7 @@ function OptionsWindow({
                 tempOptions={tempOptions}
                 setTempOptions={setTempOptions}
                 onColorSchemeChange={onColorSchemeChange}
+                updateIndicatorOptions={updateIndicatorOptions}
             />
             <button className="btn" onClick={handleOK} style={{ margin: "10px", color: "#fff", backgroundColor: "green" }}>
                 Apply
