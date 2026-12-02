@@ -1,11 +1,11 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import API from "../../API";
 
 // Depth summary windows (~10 s order-book windows from MarketDataManager) merged onto chart bars. Live from
 // depthWindow-{symbol}. History for tick bars is the saved DepthMetrics rows; time charts pass bucketMs and get them
 // rolled up per bar by the server (/API/rapi/depth-metrics/buckets), since a 5m chart spans ~100k windows.
-// The same history fetch hands the saved depth trade signals (signalShouldEmit rows) to onHistorySignals, since
-// depthTradeSignal-{symbol} is live only.
+// The same history fetch hands the saved depth trade signals to onHistorySignals (raw mode: the signalShouldEmit rows;
+// buckets: the response's signals list), since depthTradeSignal-{symbol} is live only.
 // A bar takes the cumulative of the last window that closed before the next bar opened (carried forward, so a fast
 // stretch of short bars keeps its level): the cumulative is a level known only once a window closes, so it's plotted
 // at the close, like the signal markers. windowScore measures the activity across the window, so it is summed into
@@ -14,6 +14,7 @@ import API from "../../API";
 
 const PAGE_LIMIT = 20000;
 const MAX_PAGES = 10;
+const MAX_BUCKET_PAGES = 10; // the buckets endpoint caps one request at 3 days
 const MAX_CARRY_MS = 30_000; // past this, a bar with no window of its own shows a gap rather than a stale level
 const MAX_SUMMARIES = 100_000;
 const DEFAULT_WINDOW_SECONDS = 10; // RequestMarketDataUpdate depthSummaryWindowMs
@@ -190,7 +191,7 @@ export const mergeDepthSummariesIntoBars = (bars, summaries, fromIndex = 0, barS
  * @param {Object} params.pixiDataRef - Ref to GenericDataHandler
  * @param {Array} params.ohlcData - Bars passed to the chart (drives history fetch and re-merge)
  * @param {boolean} params.enabled
- * @param {Function} params.onHistorySignals - Receives saved depth trade signals for newly loaded history (raw mode)
+ * @param {Function} params.onHistorySignals - Receives saved depth trade signals for newly loaded history
  * @param {number} params.bucketMs - Time charts: bar size; history comes rolled up per bar from the server
  * @param {Function} params.getBarStart - When each bar opened (default: tick bars, firstDatetime ?? datetime)
  */
@@ -207,6 +208,10 @@ export const useDepthSummaryBars = ({
     const summariesRef = useRef([]);
     const fetchedStartRef = useRef(null); // history is loaded from here to the time the first fetch ran
     const fetchingRef = useRef(false);
+    // A fetch asked for while one is in flight (e.g. a timeframe switch fetches for the old bars, then the new bars
+    // arrive) is re-run when that one ends, so earlier bars that arrived meanwhile still get their history
+    const missedFetchRef = useRef(false);
+    const [retryTick, setRetryTick] = useState(0);
     const contextKey = `${symbol}:${bucketMs ?? "raw"}`;
     const contextRef = useRef(contextKey);
     const onHistorySignalsRef = useRef(onHistorySignals);
@@ -236,6 +241,7 @@ export const useDepthSummaryBars = ({
         summariesRef.current = [];
         fetchedStartRef.current = null;
         fetchingRef.current = false;
+        missedFetchRef.current = false;
     }, [contextKey]);
 
     // New bar objects (initial load, join change, history scroll): merge what we hold onto them
@@ -246,7 +252,11 @@ export const useDepthSummaryBars = ({
     // History for any bars earlier than what's loaded
     const firstBarStart = ohlcData?.length ? getBarStart(ohlcData[0]) : null;
     useEffect(() => {
-        if (!enabled || !symbol || firstBarStart === null || fetchingRef.current) return;
+        if (!enabled || !symbol || firstBarStart === null) return;
+        if (fetchingRef.current) {
+            missedFetchRef.current = true;
+            return;
+        }
         const fetchedStart = fetchedStartRef.current;
         if (fetchedStart !== null && firstBarStart >= fetchedStart) return;
 
@@ -266,14 +276,47 @@ export const useDepthSummaryBars = ({
         (async () => {
             try {
                 if (bucketMs) {
-                    const response = await API.getDepthMetricBuckets({ symbol: requestSymbol, start, end, bucketMs });
-                    if (contextRef.current !== requestContext) return;
-                    const history = (Array.isArray(response?.buckets) ? response.buckets : []).map(fromBucket).filter(Boolean);
+                    // One request covers at most 3 days: the server keeps `end`, moves `start` forward and says
+                    // truncated, so older history is paged with end = the start it used. A page whose start falls
+                    // mid-bucket returns that first bucket partial: drop it and have the next (older) page end where
+                    // that bucket does, so it comes back whole, skipping signals the newer page already returned.
+                    let buckets = [];
+                    let signals = [];
+                    let windows = 0;
+                    let pageEnd = end;
+                    let signalFloor = Infinity; // signals at/after this came from a newer page
+                    for (let page = 0; page < MAX_BUCKET_PAGES; page++) {
+                        const response = await API.getDepthMetricBuckets({ symbol: requestSymbol, start, end: pageEnd, bucketMs });
+                        if (contextRef.current !== requestContext) return;
+                        let pageBuckets = Array.isArray(response?.buckets) ? response.buckets : [];
+                        let pageSignals = Array.isArray(response?.signals) ? response.signals : [];
+                        windows += Number(response?.windows) || 0;
+                        const usedStart = Number(response?.start);
+                        const floor = signalFloor;
+                        const more = response?.truncated && Number.isFinite(usedStart) && usedStart > start;
+                        if (more) {
+                            const partialStart = Number(pageBuckets[0]?.start);
+                            const nextEnd = partialStart < usedStart ? partialStart + bucketMs : usedStart;
+                            if (partialStart < usedStart) pageBuckets = pageBuckets.slice(1);
+                            pageSignals = pageSignals.filter((signal) => Number(signal?.timestamp) < floor);
+                            buckets = pageBuckets.concat(buckets);
+                            signals = pageSignals.concat(signals);
+                            signalFloor = usedStart;
+                            pageEnd = nextEnd;
+                            continue;
+                        }
+                        pageSignals = pageSignals.filter((signal) => Number(signal?.timestamp) < floor);
+                        buckets = pageBuckets.concat(buckets);
+                        signals = pageSignals.concat(signals);
+                        break;
+                    }
+                    const history = buckets.map(fromBucket).filter(Boolean);
                     mergeHistory(history);
                     console.log(
-                        `[useDepthSummaryBars] ${requestSymbol} loaded ${history.length} depth buckets (${response?.windows ?? 0} windows) from ${new Date(start).toLocaleString()}`
+                        `[useDepthSummaryBars] ${requestSymbol} loaded ${history.length} depth buckets (${windows} windows, ${signals.length} signals) from ${new Date(start).toLocaleString()}`
                     );
                     applyToBars();
+                    if (signals.length) onHistorySignalsRef.current?.(signals);
                     return;
                 }
 
@@ -304,10 +347,16 @@ export const useDepthSummaryBars = ({
             } catch (error) {
                 console.error("[useDepthSummaryBars] Failed to load depth metrics history:", error);
             } finally {
-                if (contextRef.current === requestContext) fetchingRef.current = false;
+                if (contextRef.current === requestContext) {
+                    fetchingRef.current = false;
+                    if (missedFetchRef.current) {
+                        missedFetchRef.current = false;
+                        setRetryTick((tick) => tick + 1);
+                    }
+                }
             }
         })();
-    }, [enabled, symbol, firstBarStart, applyToBars, bucketMs, contextKey]);
+    }, [enabled, symbol, firstBarStart, applyToBars, bucketMs, contextKey, retryTick]);
 
     // Live windows land on the last few bars; re-merging a short tail also covers bars appended since the last window
     useEffect(() => {

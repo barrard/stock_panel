@@ -12,11 +12,48 @@ export const DEFAULT_DEPTH_SIGNAL_OPTIONS = {
     minStreak: 0,
 };
 
+// What the filters mean (server rules from depthSignalAnalyzerShared evaluateSignal; counts measured on ES, 9 days
+// through 2026-12-01, ~900 emitted signals per day):
+// - windowScore: strength of one ~10 s order-book window, capped at +/-10. A continuation needs |score| >= 4 and a
+//   swing |score| >= 5, so a min score of 4 or below filters nothing. Scores come in half steps: 4 (15%), 5 (32%),
+//   6 (38%), 6.5 (7%), 7.5 (4%). Both also need |cumulative| >= 3 (decayed sum of the last 12 windows), with cooldowns
+//   of 60 s between continuations and 30 s between swings.
+// - consecutive (streak): how many windows in a row leaned the same way. The server has no streak gate; 84% of
+//   signals are streak 1, 11% streak 2, 5% streak 3+, almost none past 5. Swings are regime flips (the window leans
+//   against the cumulative), so their streak is nearly always 1 and the streak filter does not apply to them.
+export const DEPTH_SIGNAL_PRESETS = [
+    { label: "All", hint: "~900/day", values: { minScore: 0, minStreak: 0 } },
+    { label: "Score 6+", hint: "~400/day", values: { minScore: 6, minStreak: 0 } },
+    { label: "Score 6.5+", hint: "~100/day", values: { minScore: 6.5, minStreak: 0 } },
+    { label: "Streak 3+", hint: "~40/day", values: { minScore: 0, minStreak: 3 } },
+    { label: "Best", hint: "score 6+, streak 3+, ~20/day", values: { minScore: 6, minStreak: 3 } },
+];
+
 export const DEPTH_SIGNAL_OPTION_FIELDS = [
-    { key: "showSwing", label: "Swing signals (triangles)", type: "checkbox" },
+    {
+        key: "preset",
+        type: "presets",
+        label: "Presets (apply immediately; approx. ES continuation signals per day)",
+        presets: DEPTH_SIGNAL_PRESETS,
+    },
+    { key: "showSwing", label: "Swing signals (triangles, regime flips, ~3/day)", type: "checkbox" },
     { key: "showContinuation", label: "Continuation signals (circles)", type: "checkbox" },
-    { key: "minScore", label: "Min window score (|score|, signals fire around 4-5)", type: "number", min: 0, max: 12, step: 0.5 },
-    { key: "minStreak", label: "Min streak (consecutive windows, bigger circles)", type: "number", min: 0, max: 30, step: 1 },
+    {
+        key: "minScore",
+        label: "Min window score: signals start at 4 (swings at 5), most are 5-6, 6.5+ is the top ~10%",
+        type: "number",
+        min: 0,
+        max: 8,
+        step: 0.5,
+    },
+    {
+        key: "minStreak",
+        label: "Min streak (windows in a row): most are 1, 3+ is the top ~5%. Continuation only",
+        type: "number",
+        min: 0,
+        max: 8,
+        step: 1,
+    },
 ];
 
 const TOOLTIP_STYLE = new TextStyle({
@@ -152,6 +189,8 @@ export default class DrawDepthSignals {
         const type = getSignalType(signal);
         if (type === "continuation" ? !showContinuation : !showSwing) return false;
         if (Math.abs(signal.windowScore) < (Number(minScore) || 0)) return false;
+        // A swing is a regime flip, so its streak is nearly always 1: the streak filter would hide every swing
+        if (type !== "continuation") return true;
         return signal.consecutive >= (Number(minStreak) || 0);
     }
 
@@ -298,6 +337,10 @@ export default class DrawDepthSignals {
             this.graphics.lineStyle(1.25, color, lineAlpha);
             this.graphics.moveTo(x, y);
             this.graphics.lineTo(x, markerY);
+            // Tick at the exact last trade price when the signal's 10 s window closed; the marker sits offset from it
+            this.graphics.lineStyle(2, color, Math.min(1, lineAlpha + 0.3));
+            this.graphics.moveTo(x - 4, y);
+            this.graphics.lineTo(x + 4, y);
 
             this.drawMarker({
                 x,
@@ -335,6 +378,8 @@ export default class DrawDepthSignals {
     cleanup() {
         this.chart?.removeFromLayer?.(6, this.graphics);
         this.chart?.removeFromLayer?.(6, this.labelContainer);
+        // A timeframe switch rebuilds the chart, which destroys these with its stage before this cleanup runs
+        if (this.graphics?.destroyed || this.labelContainer?.destroyed) return;
         this.clearLabels();
         try {
             this.graphics?.clear?.();

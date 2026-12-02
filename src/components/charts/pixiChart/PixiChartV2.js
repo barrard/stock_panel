@@ -104,6 +104,10 @@ const getActualCandleDeltaExtentValues = ({ data = [] } = {}) => {
 	return values;
 };
 
+// Depth trade signals held for the chart (history + live), ~900/day for ES: about 11 days, enough for a 5m chart's
+// default history (~7 days)
+const MAX_DEPTH_SIGNALS = 10000;
+
 const getSymbolConfig = (symbolValue = "ES") => {
 	const option = symbolOptions.find((item) => item.value === symbolValue);
 	return {
@@ -684,6 +688,24 @@ const PixiChartV2 = (props) => {
 		},
 		[depthTimeframeMs],
 	);
+	// Saved depth trade signals for loaded history (the buckets response lists them). The saved row is stamped a few ms
+	// after the live emit, and the analyzer's cooldowns (30 s swing, 60 s continuation) mean one per type in 2 s.
+	const handleHistoryDepthSignals = useCallback((signals = []) => {
+		const held = pendingDepthSignalsRef.current;
+		const isHeld = (signal) =>
+			held.some(
+				(other) =>
+					other.direction === signal.direction &&
+					(other.signalType || "continuation") === (signal.signalType || "continuation") &&
+					Math.abs(Number(other.timestamp) - Number(signal.timestamp)) < 2000,
+			);
+		const added = signals.filter((signal) => Number.isFinite(Number(signal?.timestamp)) && !isHeld(signal));
+		if (!added.length) return;
+		pendingDepthSignalsRef.current = [...held, ...added]
+			.sort((a, b) => Number(a.timestamp) - Number(b.timestamp))
+			.slice(-MAX_DEPTH_SIGNALS);
+		depthSignalsRef.current?.setSignals(pendingDepthSignalsRef.current);
+	}, []);
 	const { applyToBars: applyDepthSummaries } = useDepthSummaryBars({
 		symbol: symbol.value,
 		Socket,
@@ -692,6 +714,7 @@ const PixiChartV2 = (props) => {
 		enabled: Number.isFinite(depthTimeframeMs) && depthTimeframeMs > 0,
 		bucketMs: depthTimeframeMs,
 		getBarStart: getDepthBarStart,
+		onHistorySignals: handleHistoryDepthSignals,
 	});
 	// The bar just completed and the one opening; a merge from two bars back is a couple of binary searches
 	const applyDepthSummariesToLiveBars = useCallback(() => {
@@ -718,7 +741,7 @@ const PixiChartV2 = (props) => {
 
 		depthSignalsRef.current?.cleanup?.();
 
-		const depthSignals = new DrawDepthSignals(pixiData, { filters: depthSignalsIndicator.options });
+		const depthSignals = new DrawDepthSignals(pixiData, { maxSignals: MAX_DEPTH_SIGNALS, filters: depthSignalsIndicator.options });
 		depthSignalsRef.current = depthSignals;
 		depthSignals.setSignals(pendingDepthSignalsRef.current);
 		pixiData.registerDrawFn("depthSignals", depthSignals.draw.bind(depthSignals));
@@ -965,7 +988,7 @@ const PixiChartV2 = (props) => {
 				timestamp: signal?.timestamp || Date.now(),
 				receivedAt: Date.now(),
 			};
-			pendingDepthSignalsRef.current = [...pendingDepthSignalsRef.current.slice(-99), nextSignal];
+			pendingDepthSignalsRef.current = [...pendingDepthSignalsRef.current.slice(-(MAX_DEPTH_SIGNALS - 1)), nextSignal];
 			depthSignalsRef.current?.pushSignal(nextSignal);
 		};
 		Socket.on(depthSignalEvent, handleDepthSignal);

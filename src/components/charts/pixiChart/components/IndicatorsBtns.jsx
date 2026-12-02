@@ -355,7 +355,7 @@ const Position = styled.div`
     z-index: 2147483001;
 `;
 
-function GenericOptions({ indicator, tempOptions, setTempOptions }) {
+function GenericOptions({ indicator, tempOptions, setTempOptions, updateIndicatorOptions }) {
     const fields = indicator?.options?.fields || [];
     if (!fields.length) return null;
 
@@ -364,6 +364,47 @@ function GenericOptions({ indicator, tempOptions, setTempOptions }) {
             {fields.map((field) => {
                 const value = tempOptions[field.key] ?? indicator.options[field.key];
                 const disabled = !!field.disabledUnless && tempOptions[field.disabledUnless.key] !== field.disabledUnless.value;
+                if (field.type === "presets") {
+                    // Buttons that set several option values at once and apply them straight away (no Apply click);
+                    // the one matching the current values is highlighted
+                    const current = (key) => Number(tempOptions[key] ?? indicator.options[key]);
+                    return (
+                        <div key={field.key} style={{ margin: "10px", color: "#fff" }}>
+                            <span style={{ display: "block", marginBottom: "5px", fontSize: "12px", color: "#aaa", fontWeight: "bold" }}>
+                                {field.label}
+                            </span>
+                            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                                {field.presets.map((preset) => {
+                                    const active = Object.entries(preset.values).every(([key, val]) => current(key) === Number(val));
+                                    return (
+                                        <button
+                                            key={preset.label}
+                                            type="button"
+                                            title={preset.hint}
+                                            aria-pressed={active}
+                                            onClick={() => {
+                                                setTempOptions((prev) => ({ ...prev, ...preset.values }));
+                                                updateIndicatorOptions?.(indicator.id, preset.values);
+                                            }}
+                                            style={{
+                                                padding: "4px 8px",
+                                                borderRadius: "4px",
+                                                border: `1px solid ${active ? "#4caf50" : "#555"}`,
+                                                background: active ? "#1e3a1f" : "#333",
+                                                color: "#fff",
+                                                fontSize: "12px",
+                                                cursor: "pointer",
+                                            }}
+                                        >
+                                            {preset.label}
+                                            {preset.hint && <span style={{ display: "block", fontSize: "10px", color: "#aaa" }}>{preset.hint}</span>}
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    );
+                }
                 if (field.type === "select") {
                     return (
                         <label key={field.key} style={{ display: "block", margin: "10px", color: "#fff" }}>
@@ -497,7 +538,7 @@ function OptionsContent({ indicator, tempOptions, setTempOptions, onColorSchemeC
             return (
                 <div>
                     <p style={{ color: "#ccc", margin: "10px" }}>Total includes bid, ask, and neutral volume. Bid and ask classify executed trades; they are not resting orders. Delta is ask minus bid.</p>
-                    <GenericOptions indicator={indicator} tempOptions={tempOptions} setTempOptions={setTempOptions} />
+                    <GenericOptions indicator={indicator} tempOptions={tempOptions} setTempOptions={setTempOptions} updateIndicatorOptions={updateIndicatorOptions} />
                 </div>
             );
         case "ZigZag":
@@ -514,6 +555,7 @@ function OptionsContent({ indicator, tempOptions, setTempOptions, onColorSchemeC
                         indicator={indicator}
                         tempOptions={tempOptions}
                         setTempOptions={setTempOptions}
+                        updateIndicatorOptions={updateIndicatorOptions}
                     />
                 );
             }

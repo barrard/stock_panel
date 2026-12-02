@@ -82,6 +82,21 @@ The `pixiDataRef` is your gateway to controlling the chart after it has been ren
 
 *   **Custom Overlays (`registerDrawFn`):** For complex graphical overlays (e.g., drawing strike prices or a Monte Carlo cone), you can use the `registerDrawFn('unique_name', drawingFunction)` method on the `pixiDataRef.current` instance. This allows you to inject custom PIXI.js drawing logic that will be executed on every chart render. See `SpyChart.js` for an example implementation.
 
+### Indicator Options Panel (`fields`)
+
+Indicators with `options.fields` get a generic right-click options panel (`GenericOptions` in `IndicatorsBtns.jsx`).
+Field types are `number`/`text` (default), `checkbox`, `select` (`choices: [[value, label], ...]`), and `presets`.
+A `presets` field shows buttons that set several values at once and **apply immediately**, without Apply:
+
+```javascript
+{ key: "preset", type: "presets", label: "Presets", presets: [
+    { label: "Strict", hint: "~20/day", values: { minScore: 6, minStreak: 3 } },
+] }
+```
+
+Other fields still need the Apply button. Options are saved to localStorage by `saveIndicatorOptions`, which never
+persists `fields`. See `DrawDepthSignals.js` (`DEPTH_SIGNAL_PRESETS`) and `docs/depth-signals.md`.
+
 ### Important: Forcing Re-mounts with `key`
 
 When the fundamental context of the chart changes (like the `symbol` or a major `timeframe` change), you **must** change the `key` prop on the `<GenericPixiChart>` component.
