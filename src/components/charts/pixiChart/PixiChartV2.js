@@ -22,6 +22,7 @@ import TimeFrameBtns from "./components/TimeFrameBtns";
 import Select from "./components/Select";
 // import OrdersList from "./components/OrdersList";
 import { symbolOptions, barTypeToTimeframe, parseBarTypeTimeFrame, normalizeBarData } from "./components/utils";
+import { loadSetting, saveSetting } from "../chartLayoutStorage";
 import { sendFuturesOrder } from "./components/sendFuturesOrder";
 import { useIndicator } from "../hooks/useIndicator";
 import { useToggleIndicator } from "../hooks/useToggleIndicator";
@@ -169,6 +170,34 @@ const getExtremaAnalysisDataKey = (bars = []) => {
 	].join(":");
 };
 
+const DEFAULT_TIMEFRAME = { barType: { value: 1, name: "Seconds" }, barTypePeriod: 60, timeframe: "1m" };
+
+// Saved timeframe, or 1m if nothing is saved or what's saved is no longer a supported timeframe.
+const loadInitialTimeframe = (storageKey) => {
+	if (!storageKey) return DEFAULT_TIMEFRAME;
+	const saved = loadSetting(storageKey, null);
+	if (!saved?.barType || !Number.isFinite(saved.barTypePeriod)) return DEFAULT_TIMEFRAME;
+	try {
+		const timeframe = barTypeToTimeframe({ barType: saved.barType.value, barTypePeriod: saved.barTypePeriod });
+		return { barType: saved.barType, barTypePeriod: saved.barTypePeriod, timeframe };
+	} catch (e) {
+		return DEFAULT_TIMEFRAME;
+	}
+};
+
+// Turn indicators on/off as last saved. Indicators missing from the saved map (e.g. newly
+// added ones) keep their defaults, and ones the timeframe doesn't allow stay off.
+const applySavedEnabledState = (storageKey, timeframe, indicators) => {
+	if (!storageKey) return indicators;
+	const saved = loadSetting(storageKey, null);
+	if (!saved || typeof saved !== "object") return indicators;
+	return indicators.map((ind) => {
+		if (typeof saved[ind.id] !== "boolean") return ind;
+		const enabled = saved[ind.id] && (!ind.shouldEnable || ind.shouldEnable(timeframe));
+		return enabled === ind.enabled ? ind : { ...ind, enabled };
+	});
+};
+
 const PixiChartV2 = (props) => {
 	const { Socket, height = 500, orders: ordersFromParent = {}, fullSymbol } = props;
 
@@ -182,13 +211,23 @@ const PixiChartV2 = (props) => {
 	const depthCuesRef = useRef(null);
 	const pendingDepthCuesRef = useRef([]);
 
+	// The page passes `settingsKey` to have this chart remember its timeframe across
+	// refreshes. Without it nothing is saved and the chart starts on 1m.
+	const timeframeStorageKey = props.settingsKey ? `${props.settingsKey}:timeframe` : null;
+	const [initialTimeframe] = useState(() => loadInitialTimeframe(timeframeStorageKey));
+
 	//most charts handle timeframe with barType and barTypePeriod
 	// barType 1 = seconds, 2 = minutes, 3 = hours, 4 = days
-	const [barType, setBarType] = useState({ value: 1, name: "Seconds" });
+	const [barType, setBarType] = useState(initialTimeframe.barType);
 	// barTypePeriod is the number of barType units
-	const [barTypePeriod, setBarTypePeriod] = useState(60);
+	const [barTypePeriod, setBarTypePeriod] = useState(initialTimeframe.barTypePeriod);
 	//human readable timeframe
-	const [timeframe, setTimeframe] = useState("1m");
+	const [timeframe, setTimeframe] = useState(initialTimeframe.timeframe);
+
+	useEffect(() => {
+		if (!timeframeStorageKey) return;
+		saveSetting(timeframeStorageKey, { barType: { name: barType.name, value: barType.value }, barTypePeriod });
+	}, [timeframeStorageKey, barType.name, barType.value, barTypePeriod]);
 
 	//place to store ohlc data
 	const [ohlcData, setOhlcData] = useState([]);
@@ -222,7 +261,8 @@ const PixiChartV2 = (props) => {
 	}, [props.symbol, symbol.value]);
 
 	//controls various indicators
-	const [indicators, setIndicators] = useState([
+	const enabledIndicatorsStorageKey = props.settingsKey ? `${props.settingsKey}:enabledIndicators` : null;
+	const [indicators, setIndicators] = useState(() => applySavedEnabledState(enabledIndicatorsStorageKey, initialTimeframe.timeframe, [
 		liquidityHeatMapConfig,
 		createVolumeProfileIndicator(),
 		{
@@ -290,7 +330,19 @@ const PixiChartV2 = (props) => {
 		// { id: "pivotLines", name: "Pivot Lines", enabled: false, drawFunctionKey: "draw", instanceRef: null },
 		// { id: "monteCarlo", name: "Monte Carlo", enabled: false, drawFunctionKey: "drawHistogramHeatmap", instanceRef: null },
 		// { id: "strikes", name: "Strike Lines", enabled: false, drawFunctionKey: "drawAllStrikeLines", instanceRef: null },
-	]);
+	]));
+
+	// Save which indicators are on. Keyed on a string so option edits and instance
+	// updates (which also replace the indicators array) don't trigger a write.
+	const enabledIndicatorsKey = indicators.map((ind) => `${ind.id}:${ind.enabled ? 1 : 0}`).join(",");
+	useEffect(() => {
+		if (!enabledIndicatorsStorageKey) return;
+		const enabledById = Object.fromEntries(enabledIndicatorsKey.split(",").map((pair) => {
+			const [id, on] = pair.split(":");
+			return [id, on === "1"];
+		}));
+		saveSetting(enabledIndicatorsStorageKey, enabledById);
+	}, [enabledIndicatorsStorageKey, enabledIndicatorsKey]);
 
 	// Use custom hook for indicator toggling
 	const toggleIndicator = useToggleIndicator(indicators, setIndicators, timeframe);
@@ -375,6 +427,7 @@ const PixiChartV2 = (props) => {
 	const fibonacciIndicator = indicators.find((ind) => ind.id === "fibonacci");
 	const trendlinesIndicator = indicators.find((ind) => ind.id === "trendlines");
 	const zigZagIndicator = indicators.find((ind) => ind.id === "zigZag");
+	const hasChartData = ohlcData.length > 0;
 	const extremaAnalysisDataKey = useMemo(
 		() => [symbol.value, timeframe, getExtremaAnalysisDataKey(ohlcData)].join("|"),
 		[symbol.value, timeframe, ohlcData],
@@ -479,7 +532,10 @@ const PixiChartV2 = (props) => {
 			return instance;
 		},
 		setIndicators,
-		dependencies: [movingAverageIndicator?.options?.periods?.join("-") || ""],
+		// createInstance bails while the chart has no bars (an indicator restored as "on" at page
+		// load gets here before the first fetch lands), so retry once bars arrive. Only the
+		// empty -> loaded flip matters: DrawMovingAverages follows new bars on its own.
+		dependencies: [movingAverageIndicator?.options?.periods?.join("-") || "", hasChartData],
 	});
 
 	const createExtremaInstance = useCallback((indicator) => {

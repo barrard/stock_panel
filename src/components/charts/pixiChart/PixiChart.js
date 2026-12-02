@@ -34,6 +34,7 @@ import { TICKS } from "../../../indicators/indicatorHelpers/TICKS";
 import BetterTickChart from "./components/BetterTickChart";
 import BackTestChartGeneric from "../BacktestChart/BackTestChartGeneric";
 import { Group as PanelGroup, Panel, Separator as PanelResizeHandle } from "react-resizable-panels";
+import { loadSetting, saveSetting, usePanelLayout, clearChartSettings } from "../chartLayoutStorage";
 import OrderFlowSoundEngine from "./components/OrderFlowSoundEngine";
 import { areRelatedFuturesSymbols } from "./components/futuresSymbolFamily";
 
@@ -105,7 +106,10 @@ export default function PixiChart({ Socket }) {
 
 	//Trade Window
 	const [openTradeWindow, setOpenTradeWindow] = useState(false);
-	const [activeTab, setActiveTab] = useState("futures");
+	const [activeTab, setActiveTab] = useState(() => {
+		const saved = loadSetting("activeTab", "futures");
+		return ["futures", "options", "breadth", "tick"].includes(saved) ? saved : "futures";
+	});
 	const [showCompactBreadth, setShowCompactBreadth] = useState(false);
 	const [futuresToolbarTarget, setFuturesToolbarTarget] = useState(null);
 
@@ -169,14 +173,28 @@ export default function PixiChart({ Socket }) {
 		name: "Seconds",
 	});
 	const [barTypePeriodInput] = useState(60);
-	const [symbol, setSymbol] = useState({ name: "ES", value: "ES" });
-	const [exchange, setExchange] = useState({ value: "CME", name: "CME" });
-	const [symbolInput, setSymbolInput] = useState({
-		value: "ES",
-		name: "ES",
-		exchange: "CME",
-		tickSize: ticks["ES"],
+	// The saved symbol seeds both `symbol` and `symbolInput`, so the first fetch is already
+	// for the right market instead of loading ES and then switching.
+	const [initialSymbol] = useState(() => {
+		const savedValue = loadSetting("symbol", "ES");
+		const option = symbolOptions.find((s) => s.value === savedValue) || symbolOptions.find((s) => s.value === "ES");
+		return { value: option.value, name: option.value, exchange: option.exchange || "CME", tickSize: ticks[option.value] };
 	});
+	const [symbol, setSymbol] = useState({ name: initialSymbol.name, value: initialSymbol.value });
+	const [exchange, setExchange] = useState({ value: "CME", name: "CME" });
+	const [symbolInput, setSymbolInput] = useState(initialSymbol);
+
+	useEffect(() => saveSetting("activeTab", activeTab), [activeTab]);
+	useEffect(() => saveSetting("symbol", symbolInput.value), [symbolInput.value]);
+
+	// Resizable panel layouts, saved per group. The right utility panel is the same
+	// element in the Futures and Tick tabs, so its inner layout is shared between them.
+	const futuresMainLayout = usePanelLayout("futures-main");
+	const futuresChartsLayout = usePanelLayout("futures-charts");
+	const futuresSideLayout = usePanelLayout("futures-side");
+	const tickMainLayout = usePanelLayout("tick-main");
+	const utilityStackLayout = usePanelLayout("utility-stack");
+	const utilityRowLayout = usePanelLayout("utility-row");
 
 	const [currentTimeBar, setCurrentTimeBar] = useState();
 	const [orders, setOrders] = useState({});
@@ -1220,18 +1238,18 @@ export default function PixiChart({ Socket }) {
 	);
 
 	const rightUtilityPanel = (
-		<PanelGroup orientation="vertical">
-			<Panel defaultSize={46} minSize={24} collapsible={true}>
+		<PanelGroup orientation="vertical" {...utilityStackLayout}>
+			<Panel id="market-overview" defaultSize={46} minSize={24} collapsible={true}>
 				{marketOverviewPanel}
 			</Panel>
 			<PanelResizeHandle className="resize-handle-h" />
-			<Panel defaultSize={54} minSize={24} collapsible={true}>
-				<PanelGroup orientation="horizontal">
-					<Panel defaultSize={42} minSize={28} collapsible={true}>
+			<Panel id="utility-bottom" defaultSize={54} minSize={24} collapsible={true}>
+				<PanelGroup orientation="horizontal" {...utilityRowLayout}>
+					<Panel id="trade-entry" defaultSize={42} minSize={28} collapsible={true}>
 						{tradeEntryPanel}
 					</Panel>
 					<PanelResizeHandle className="resize-handle-v" />
-					<Panel defaultSize={58} minSize={32} collapsible={true}>
+					<Panel id="positions" defaultSize={58} minSize={32} collapsible={true}>
 						{positionsPanel}
 					</Panel>
 				</PanelGroup>
@@ -1578,6 +1596,7 @@ export default function PixiChart({ Socket }) {
 		// putsData,
 		// underlyingData,
 		// lvl2Data,
+		settingsKey: "futures-main-chart",
 		withTimeFrameBtns: true,
 		withSymbolBtns: false,
 		toolbarPortalTarget: futuresToolbarTarget,
@@ -1645,6 +1664,17 @@ export default function PixiChart({ Socket }) {
 						<button className={`tab-btn ${activeTab === "tick" ? "active" : ""}`} onClick={() => setActiveTab("tick")}>
 							Tick
 						</button>
+						<button
+							className="tab-btn tab-btn-reset"
+							title="Forget saved panel sizes, tab, symbol and timeframe"
+							onClick={() => {
+								if (!window.confirm("Reset the saved layout, tab, symbol and timeframe?")) return;
+								clearChartSettings();
+								window.location.reload();
+							}}
+						>
+							Reset layout
+						</button>
 					</div>
 					<div style={{ flex: 1, overflow: "hidden" }}>
 						{activeTab === "futures" ? (
@@ -1656,22 +1686,22 @@ export default function PixiChart({ Socket }) {
 									</div>
 								)}
 								<div style={{ flex: 1, overflow: "hidden" }}>
-									<PanelGroup orientation="horizontal">
-										<Panel defaultSize={70} minSize={35}>
-											<PanelGroup orientation="horizontal">
-												<Panel defaultSize={55} minSize={25}>
+									<PanelGroup orientation="horizontal" {...futuresMainLayout}>
+										<Panel id="futures-charts" defaultSize={70} minSize={35}>
+											<PanelGroup orientation="horizontal" {...futuresChartsLayout}>
+												<Panel id="futures-main-chart" defaultSize={55} minSize={25}>
 													<div className="chart-panel">
 														<PixiChartV2 {...mainChartProps} />
 													</div>
 												</Panel>
 												<PanelResizeHandle className="resize-handle-v" />
-												<Panel defaultSize={45} minSize={25}>
-													<PanelGroup orientation="vertical">
-														<Panel defaultSize={50} minSize={10} collapsible={true}>
+												<Panel id="futures-side-charts" defaultSize={45} minSize={25}>
+													<PanelGroup orientation="vertical" {...futuresSideLayout}>
+														<Panel id="spy-panel" defaultSize={50} minSize={10} collapsible={true}>
 															<div className="chart-panel">{SpyPanelMemo}</div>
 														</Panel>
 														<PanelResizeHandle className="resize-handle-h" />
-														<Panel defaultSize={50} minSize={10} collapsible={true}>
+														<Panel id="backtest-panel" defaultSize={50} minSize={10} collapsible={true}>
 															<div className="chart-panel">{EmbeddedBacktestChartMemo}</div>
 														</Panel>
 													</PanelGroup>
@@ -1679,7 +1709,7 @@ export default function PixiChart({ Socket }) {
 											</PanelGroup>
 										</Panel>
 										<PanelResizeHandle className="resize-handle-v" />
-										<Panel defaultSize={30} minSize={22} collapsible={true}>
+										<Panel id="futures-utility" defaultSize={30} minSize={22} collapsible={true}>
 											{rightUtilityPanel}
 										</Panel>
 									</PanelGroup>
@@ -1698,12 +1728,12 @@ export default function PixiChart({ Socket }) {
 									<div className="toolbar-group">{orderFlowSoundControl}</div>
 								</div>
 								<div style={{ flex: 1, overflow: "hidden" }}>
-									<PanelGroup orientation="horizontal">
-										<Panel defaultSize={70} minSize={35}>
+									<PanelGroup orientation="horizontal" {...tickMainLayout}>
+										<Panel id="tick-chart" defaultSize={70} minSize={35}>
 											<div className="chart-panel">{BetterTickChartMemo}</div>
 										</Panel>
 										<PanelResizeHandle className="resize-handle-v" />
-										<Panel defaultSize={30} minSize={22} collapsible={true}>
+										<Panel id="tick-utility" defaultSize={30} minSize={22} collapsible={true}>
 											{rightUtilityPanel}
 										</Panel>
 									</PanelGroup>

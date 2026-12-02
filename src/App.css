@@ -1163,6 +1163,12 @@ canvas {
     border-bottom-color: #0088ff;
 }
 
+.tab-btn-reset {
+    margin-left: auto;
+    font-size: 11px;
+    color: #666;
+}
+
 /* --- Resize Handles --- */
 .resize-handle-h {
     height: 10px;
