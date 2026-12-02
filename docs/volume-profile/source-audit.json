@@ -1,0 +1,1372 @@
+{
+  "capturedAt": "2026-10-21T05:49:29.306Z",
+  "scope": "Selected records only; not a database-wide integrity check.",
+  "inventory": [
+    {
+      "symbol": "ES",
+      "documents": 6494,
+      "sessions": {
+        "missing": 6126,
+        "OVN": 204,
+        "RTH": 164
+      }
+    },
+    {
+      "symbol": "CL",
+      "documents": 2684,
+      "sessions": {
+        "missing": 2335,
+        "OVN": 185,
+        "RTH": 164
+      }
+    },
+    {
+      "symbol": "ZN",
+      "documents": 2976,
+      "sessions": {
+        "missing": 2976
+      }
+    }
+  ],
+  "documents": [
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792503000000,
+      "endMs": 1792526400000,
+      "storedSession": "RTH",
+      "minutes": 391,
+      "priceLevels": 5216,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1792503060000,
+      "lastMarkerMs": 1792526460000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 644811,
+        "ask": 640957,
+        "neutral": 0,
+        "reported": 1285768
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 389
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1792526400000,
+          "profileVolume": 56809,
+          "candleVolume": 56288,
+          "fields": [
+            "close"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792416600000,
+      "endMs": 1792440000000,
+      "storedSession": "RTH",
+      "minutes": 391,
+      "priceLevels": 4880,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1792416660000,
+      "lastMarkerMs": 1792440060000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 678372,
+        "ask": 660927,
+        "neutral": 0,
+        "reported": 1339299
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792157400000,
+      "endMs": 1792180800000,
+      "storedSession": "RTH",
+      "minutes": 391,
+      "priceLevels": 6684,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1792157460000,
+      "lastMarkerMs": 1792180860000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 979782,
+        "ask": 996665,
+        "neutral": 0,
+        "reported": 1976447
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792071000000,
+      "endMs": 1792094400000,
+      "storedSession": "RTH",
+      "minutes": 391,
+      "priceLevels": 5570,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1792071060000,
+      "lastMarkerMs": 1792094460000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 716707,
+        "ask": 711194,
+        "neutral": 0,
+        "reported": 1427901
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1791984600000,
+      "endMs": 1792008000000,
+      "storedSession": "RTH",
+      "minutes": 391,
+      "priceLevels": 5205,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1791984660000,
+      "lastMarkerMs": 1792008060000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 815223,
+        "ask": 798788,
+        "neutral": 0,
+        "reported": 1614011
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792447200000,
+      "endMs": 1792503000000,
+      "storedSession": "OVN",
+      "minutes": 931,
+      "priceLevels": 7150,
+      "timestampUnits": {
+        "seconds": 931
+      },
+      "firstMarkerMs": 1792447260000,
+      "lastMarkerMs": 1792503060000,
+      "unsortedMinutes": 896,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 176022,
+        "ask": 176494,
+        "neutral": 0,
+        "reported": 352516
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 929
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 930,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1792447260000,
+          "profileVolume": 293,
+          "candleVolume": 325,
+          "fields": [
+            "open"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792360800000,
+      "endMs": 1792416600000,
+      "storedSession": "OVN",
+      "minutes": 931,
+      "priceLevels": 6149,
+      "timestampUnits": {
+        "seconds": 931
+      },
+      "firstMarkerMs": 1792360860000,
+      "lastMarkerMs": 1792416660000,
+      "unsortedMinutes": 876,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 166491,
+        "ask": 160645,
+        "neutral": 0,
+        "reported": 327136
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 929
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 930,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1792360860000,
+          "profileVolume": 2233,
+          "candleVolume": 2466,
+          "fields": []
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792101600000,
+      "endMs": 1792157400000,
+      "storedSession": "OVN",
+      "minutes": 931,
+      "priceLevels": 5793,
+      "timestampUnits": {
+        "seconds": 931
+      },
+      "firstMarkerMs": 1792101660000,
+      "lastMarkerMs": 1792157460000,
+      "unsortedMinutes": 906,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 1,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 138744,
+        "ask": 135680,
+        "neutral": 35,
+        "reported": 274459
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 930
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 930,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1792015200000,
+      "endMs": 1792071000000,
+      "storedSession": "OVN",
+      "minutes": 931,
+      "priceLevels": 7978,
+      "timestampUnits": {
+        "seconds": 931
+      },
+      "firstMarkerMs": 1792015260000,
+      "lastMarkerMs": 1792071060000,
+      "unsortedMinutes": 919,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 191457,
+        "ask": 195007,
+        "neutral": 0,
+        "reported": 386464
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 929
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 930,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1792015260000,
+          "profileVolume": 488,
+          "candleVolume": 548,
+          "fields": []
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1791928800000,
+      "endMs": 1791984600000,
+      "storedSession": "OVN",
+      "minutes": 931,
+      "priceLevels": 5152,
+      "timestampUnits": {
+        "seconds": 931
+      },
+      "firstMarkerMs": 1791928860000,
+      "lastMarkerMs": 1791984660000,
+      "unsortedMinutes": 749,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 164981,
+        "ask": 170346,
+        "neutral": 0,
+        "reported": 335327
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 929
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 930,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1791928860000,
+          "profileVolume": 258,
+          "candleVolume": 264,
+          "fields": [
+            "open"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1773007200000-1773063000000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1773007200000,
+      "endMs": 1773063000000,
+      "storedSession": null,
+      "minutes": 143,
+      "priceLevels": 2844,
+      "timestampUnits": {
+        "seconds": 143
+      },
+      "firstMarkerMs": 1773007260000,
+      "lastMarkerMs": 1773015780000,
+      "unsortedMinutes": 143,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 55456,
+        "ask": 50550,
+        "neutral": 0,
+        "reported": 106006
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 143,
+          "ohlcvMatches": 142
+        },
+        "60000": {
+          "compared": 143,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 142,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1773007260000,
+          "profileVolume": 6874,
+          "candleVolume": 8098,
+          "fields": [
+            "open"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": -47220000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1772807400000-1772830800000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1772807400000,
+      "endMs": 1772830800000,
+      "storedSession": null,
+      "minutes": 391,
+      "priceLevels": 8925,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1772807460000,
+      "lastMarkerMs": 1772830860000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 689070,
+        "ask": 685758,
+        "neutral": 0,
+        "reported": 1374828
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 389
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1772830800000,
+          "profileVolume": 64343,
+          "candleVolume": 64344,
+          "fields": []
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ES-CME-1-1773093600000-1773149400000",
+      "symbol": "ES",
+      "exchange": "CME",
+      "period": 1,
+      "startMs": 1773093600000,
+      "endMs": 1773149400000,
+      "storedSession": "OVN",
+      "minutes": 931,
+      "priceLevels": 10416,
+      "timestampUnits": {
+        "seconds": 931
+      },
+      "firstMarkerMs": 1773093660000,
+      "lastMarkerMs": 1773149460000,
+      "unsortedMinutes": 931,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 0,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 194728,
+        "ask": 188888,
+        "neutral": 0,
+        "reported": 383616
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 929
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 930,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1773093660000,
+          "profileVolume": 1088,
+          "candleVolume": 1335,
+          "fields": [
+            "open",
+            "high"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1792503000000-1792526400000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1792503000000,
+      "endMs": 1792526400000,
+      "storedSession": "RTH",
+      "minutes": 390,
+      "priceLevels": 5320,
+      "timestampUnits": {
+        "seconds": 390
+      },
+      "firstMarkerMs": 1792503060000,
+      "lastMarkerMs": 1792526400000,
+      "unsortedMinutes": 385,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 380,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 78775,
+        "ask": 76831,
+        "neutral": 14893,
+        "reported": 170499
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 0
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1792416600000-1792440000000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1792416600000,
+      "endMs": 1792440000000,
+      "storedSession": "RTH",
+      "minutes": 391,
+      "priceLevels": 4205,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1792416660000,
+      "lastMarkerMs": 1792440060000,
+      "unsortedMinutes": 385,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 386,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 44937,
+        "ask": 45041,
+        "neutral": 10190,
+        "reported": 100168
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1792447200000-1792503000000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1792447200000,
+      "endMs": 1792503000000,
+      "storedSession": "OVN",
+      "minutes": 922,
+      "priceLevels": 8214,
+      "timestampUnits": {
+        "seconds": 922
+      },
+      "firstMarkerMs": 1792447260000,
+      "lastMarkerMs": 1792503060000,
+      "unsortedMinutes": 812,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 9,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 653,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 51910,
+        "ask": 52416,
+        "neutral": 7704,
+        "reported": 112030
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 921,
+          "ohlcvMatches": 920
+        },
+        "60000": {
+          "compared": 913,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 914,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1792447260000,
+          "profileVolume": 78,
+          "candleVolume": 81,
+          "fields": [
+            "open"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1792360800000-1792416600000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1792360800000,
+      "endMs": 1792416600000,
+      "storedSession": "OVN",
+      "minutes": 930,
+      "priceLevels": 6935,
+      "timestampUnits": {
+        "seconds": 930
+      },
+      "firstMarkerMs": 1792360860000,
+      "lastMarkerMs": 1792416600000,
+      "unsortedMinutes": 834,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 788,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 41125,
+        "ask": 43543,
+        "neutral": 8274,
+        "reported": 92942
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 930,
+          "ohlcvMatches": 929
+        },
+        "60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 929,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1792360860000,
+          "profileVolume": 518,
+          "candleVolume": 538,
+          "fields": []
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 0
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1773007200000-1773063000000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1773007200000,
+      "endMs": 1773063000000,
+      "storedSession": null,
+      "minutes": 153,
+      "priceLevels": 9564,
+      "timestampUnits": {
+        "seconds": 153
+      },
+      "firstMarkerMs": 1773007260000,
+      "lastMarkerMs": 1773016380000,
+      "unsortedMinutes": 153,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 153,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 43019,
+        "ask": 43126,
+        "neutral": 11816,
+        "reported": 97961
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 153,
+          "ohlcvMatches": 152
+        },
+        "60000": {
+          "compared": 153,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 152,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1773007260000,
+          "profileVolume": 1008,
+          "candleVolume": 3404,
+          "fields": [
+            "open",
+            "low"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": -46620000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1772807400000-1772830800000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1772807400000,
+      "endMs": 1772830800000,
+      "storedSession": null,
+      "minutes": 391,
+      "priceLevels": 10953,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1772807460000,
+      "lastMarkerMs": 1772830860000,
+      "unsortedMinutes": 391,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 391,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 165451,
+        "ask": 170249,
+        "neutral": 29140,
+        "reported": 364840
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 390,
+          "ohlcvMatches": 390
+        },
+        "60000": {
+          "compared": 389,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-CL-NYMEX-1-1773093600000-1773149400000",
+      "symbol": "CL",
+      "exchange": "NYMEX",
+      "period": 1,
+      "startMs": 1773093600000,
+      "endMs": 1773149400000,
+      "storedSession": "OVN",
+      "minutes": 929,
+      "priceLevels": 31707,
+      "timestampUnits": {
+        "seconds": 929
+      },
+      "firstMarkerMs": 1773093780000,
+      "lastMarkerMs": 1773149460000,
+      "unsortedMinutes": 929,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 926,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 126315,
+        "ask": 127034,
+        "neutral": 19634,
+        "reported": 272983
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 928,
+          "ohlcvMatches": 925
+        },
+        "60000": {
+          "compared": 927,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 928,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1773093780000,
+          "profileVolume": 1368,
+          "candleVolume": 1463,
+          "fields": [
+            "open"
+          ]
+        },
+        {
+          "markerMs": 1773147600000,
+          "profileVolume": 300,
+          "candleVolume": 302,
+          "fields": [
+            "close"
+          ]
+        },
+        {
+          "markerMs": 1773147660000,
+          "profileVolume": 1622,
+          "candleVolume": 1620,
+          "fields": [
+            "open",
+            "high"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 180000,
+      "lastMarkerOffsetMs": 60000
+    },
+    {
+      "cacheKey": "RequestVolumeProfileMinuteBars-ZN-CBOT-1-1757079000000-1757102400000",
+      "symbol": "ZN",
+      "exchange": "CBOT",
+      "period": 1,
+      "startMs": 1757079000000,
+      "endMs": 1757102400000,
+      "storedSession": null,
+      "minutes": 391,
+      "priceLevels": 955,
+      "timestampUnits": {
+        "seconds": 391
+      },
+      "firstMarkerMs": 1757079060000,
+      "lastMarkerMs": 1757102460000,
+      "unsortedMinutes": 182,
+      "duplicatePriceMinutes": 0,
+      "duplicateMinuteRows": 0,
+      "conflictingMinuteRows": 0,
+      "missingMinuteSlots": 0,
+      "malformedMinutes": 0,
+      "offGridLevels": 0,
+      "neutralMinutes": 137,
+      "zeroVolumeMinutes": 0,
+      "totals": {
+        "bid": 525556,
+        "ask": 542631,
+        "neutral": 4283,
+        "reported": 1072470
+      },
+      "totalMismatchMinutes": 0,
+      "sideMismatchMinutes": 0,
+      "nonMinuteMarkers": 0,
+      "missingArrays": {},
+      "examples": [],
+      "candleComparison": {
+        "0": {
+          "compared": 391,
+          "ohlcvMatches": 389
+        },
+        "60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        },
+        "-60000": {
+          "compared": 390,
+          "ohlcvMatches": 0
+        }
+      },
+      "candleMismatchExamples": [
+        {
+          "markerMs": 1757079300000,
+          "profileVolume": 4804,
+          "candleVolume": 4810,
+          "fields": []
+        },
+        {
+          "markerMs": 1757079360000,
+          "profileVolume": 5210,
+          "candleVolume": 5204,
+          "fields": [
+            "open"
+          ]
+        }
+      ],
+      "firstMarkerOffsetMs": 60000,
+      "lastMarkerOffsetMs": 60000
+    }
+  ],
+  "crossDocumentOverlap": {
+    "repeatedMinuteRows": 6,
+    "conflictingDistributions": 0,
+    "examples": [
+      {
+        "key": "ES:CME:1792503060000",
+        "cacheKeys": [
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000",
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000"
+        ],
+        "differs": false
+      },
+      {
+        "key": "ES:CME:1792416660000",
+        "cacheKeys": [
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000",
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000"
+        ],
+        "differs": false
+      },
+      {
+        "key": "ES:CME:1792157460000",
+        "cacheKeys": [
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000",
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000"
+        ],
+        "differs": false
+      },
+      {
+        "key": "ES:CME:1792071060000",
+        "cacheKeys": [
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000",
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000"
+        ],
+        "differs": false
+      },
+      {
+        "key": "ES:CME:1791984660000",
+        "cacheKeys": [
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000",
+          "RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000"
+        ],
+        "differs": false
+      }
+    ]
+  },
+  "workloads": [
+    {
+      "name": "one-session",
+      "cacheKeys": [
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000"
+      ],
+      "sessions": 1,
+      "minuteRows": 391,
+      "priceLevels": 5216
+    },
+    {
+      "name": "several-sessions",
+      "cacheKeys": [
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000"
+      ],
+      "sessions": 4,
+      "minuteRows": 2644,
+      "priceLevels": 23395
+    },
+    {
+      "name": "large-multi-session",
+      "cacheKeys": [
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000",
+        "RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000"
+      ],
+      "sessions": 10,
+      "minuteRows": 6610,
+      "priceLevels": 59777
+    }
+  ],
+  "fixture": {
+    "file": "source-fixtures.json.gz",
+    "uncompressedBytes": 13019533,
+    "sha256": "44a2db58632ddee32e6657a563d5ac0cd87d83b5ac9771ceaa24cdc8bd37e15e"
+  }
+}

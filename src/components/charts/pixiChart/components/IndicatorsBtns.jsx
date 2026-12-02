@@ -145,6 +145,7 @@ function IndicatorsBtns(props) {
         liquidityHeatmap: <CgReadme />, // Book icon for order book/liquidity
         zigZag: <GiAirZigzag />,
         marketProfile: <GiAmplitude />,
+        volumeProfile: <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Volume profile histogram"><path d="M3 3h7v3H3zm0 5h16v3H3zm0 5h12v3H3zm0 5h6v3H3z" /></svg>,
         orderbook: <CgReadme />,
         orders: <AiOutlineTransaction />,
         depthSignals: <MdLayers />,
@@ -362,6 +363,19 @@ function GenericOptions({ indicator, tempOptions, setTempOptions }) {
         <div>
             {fields.map((field) => {
                 const value = tempOptions[field.key] ?? indicator.options[field.key];
+                const disabled = !!field.disabledUnless && tempOptions[field.disabledUnless.key] !== field.disabledUnless.value;
+                if (field.type === "select") {
+                    return (
+                        <label key={field.key} style={{ display: "block", margin: "10px", color: "#fff" }}>
+                            {field.label}
+                            <select aria-label={field.label} value={value} disabled={disabled}
+                                onChange={(e) => setTempOptions((prev) => ({ ...prev, [field.key]: e.target.value }))}
+                                style={{ display: "block", width: "100%", padding: "8px", background: "#333", color: "#fff" }}>
+                                {field.choices.map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+                            </select>
+                        </label>
+                    );
+                }
                 if (field.type === "checkbox") {
                     return (
                         <label key={field.key} style={{ display: "flex", alignItems: "center", gap: "8px", margin: "10px", color: "#fff", fontSize: "12px" }}>
@@ -381,6 +395,9 @@ function GenericOptions({ indicator, tempOptions, setTempOptions }) {
                             {field.label}
                         </span>
                         <input
+                            aria-label={field.label}
+                            required={indicator.id === "volumeProfile"}
+                            disabled={disabled}
                             type={field.type || "text"}
                             min={field.min}
                             max={field.max}
@@ -445,6 +462,13 @@ function OptionsContent({ indicator, tempOptions, setTempOptions, onColorSchemeC
                     />
                 </div>
             );
+        case "volumeProfile":
+            return (
+                <div>
+                    <p style={{ color: "#ccc", margin: "10px" }}>Total includes bid, ask, and neutral volume. Bid and ask classify executed trades; they are not resting orders. Delta is ask minus bid.</p>
+                    <GenericOptions indicator={indicator} tempOptions={tempOptions} setTempOptions={setTempOptions} />
+                </div>
+            );
         case "ZigZag":
             return (
                 <>
@@ -475,7 +499,12 @@ function OptionsWindow({
     updateIndicatorOptions,
     onColorSchemeChange,
 }) {
+    const optionsRef = useRef(null);
     const handleOK = () => {
+        if (indicator?.id === "volumeProfile") {
+            const invalid = Array.from(optionsRef.current?.querySelectorAll("input") || []).find((input) => !input.checkValidity());
+            if (invalid) { invalid.reportValidity(); return; }
+        }
         console.log("[IndicatorsBtns] handleOK called - optsWindow:", indicator?.id, "tempOptions:", tempOptions);
         console.log("[IndicatorsBtns] updateIndicatorOptions exists:", !!updateIndicatorOptions);
         if (indicator?.id && updateIndicatorOptions) {
@@ -485,7 +514,7 @@ function OptionsWindow({
     };
 
     return (
-        <OptsWindowContainer top={optsPosition.top} left={optsPosition.left}>
+        <OptsWindowContainer ref={optionsRef} top={optsPosition.top} left={optsPosition.left}>
             <Position>
                 <IconButton borderColor={false} title="Close" onClick={() => setOptsWindow(null)} rIcon={<AiFillCloseCircle />} />
             </Position>

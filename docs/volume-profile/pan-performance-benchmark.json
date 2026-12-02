@@ -1,0 +1,971 @@
+{
+  "schemaVersion": 1,
+  "capturedAt": "2026-10-21T08:08:39.954Z",
+  "node": "v24.12.0",
+  "platform": "linux",
+  "gcExposed": true,
+  "fixtureCapturedAt": "2026-10-21T05:49:29.306Z",
+  "scope": "Offline Node/V8 benchmark of actual client modules. Captured cases are sparse across dates, not continuous history. Synthetic ES replays captured OVN/RTH distributions over ten weekdays in fourteen calendar days; it is a capacity experiment, not new market history. No browser/render/network timings. Build is one sample per configuration; query distributions have warm-up/JIT effects. Process heap/array-buffer deltas are noisy and can include GC of earlier configurations (even a negative array-buffer delta); exact retained typed-array byte counts exclude raw transport arrays, JS objects/Maps, query outputs and cache bookkeeping.",
+  "results": [
+    {
+      "label": "captured-ES",
+      "synthetic": false,
+      "symbol": "ES",
+      "blockMinutes": 16,
+      "batches": 13,
+      "buildMs": 66.719,
+      "memory": {
+        "heapDeltaBytes": 12906352,
+        "observedProcessArrayBuffersDeltaBytes": 2757728,
+        "blockBuilds": 514,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 8063,
+        "priceLevels": 81626,
+        "blocks": 513,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 2805544,
+        "blockBytes": 663736,
+        "typedArrayBytes": 3469280,
+        "batches": 13,
+        "normalizedMinutes": 8064,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 4.699,
+        "p95Ms": 5.431,
+        "maxMs": 6.332
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 4.623,
+        "p95Ms": 4.91,
+        "maxMs": 5.151
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.066
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 18.783,
+        "p95Ms": 22.257,
+        "maxMs": 22.257
+      },
+      "correctionMs": 3.439,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 2.063,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.096,
+          "p95Ms": 0.14,
+          "maxMs": 0.459
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.02,
+          "p95Ms": 0.025,
+          "maxMs": 0.047
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 816,
+        "typedArrayBytes": 26136
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791316800000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "captured-ES",
+      "synthetic": false,
+      "symbol": "ES",
+      "blockMinutes": 32,
+      "batches": 13,
+      "buildMs": 49.816,
+      "memory": {
+        "heapDeltaBytes": 12720448,
+        "observedProcessArrayBuffersDeltaBytes": -3929104,
+        "blockBuilds": 264,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 8063,
+        "priceLevels": 81626,
+        "blocks": 263,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 2805544,
+        "blockBytes": 468872,
+        "typedArrayBytes": 3274416,
+        "batches": 13,
+        "normalizedMinutes": 8064,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 2.723,
+        "p95Ms": 2.979,
+        "maxMs": 3.274
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 2.648,
+        "p95Ms": 2.793,
+        "maxMs": 3.155
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.008,
+        "maxMs": 0.331
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 17.533,
+        "p95Ms": 18.028,
+        "maxMs": 18.028
+      },
+      "correctionMs": 2.92,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.783,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.111,
+          "p95Ms": 0.151,
+          "maxMs": 0.217
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.021,
+          "p95Ms": 0.03,
+          "maxMs": 0.054
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 816,
+        "typedArrayBytes": 26136
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791316800000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "captured-ES",
+      "synthetic": false,
+      "symbol": "ES",
+      "blockMinutes": 64,
+      "batches": 13,
+      "buildMs": 40.735,
+      "memory": {
+        "heapDeltaBytes": 12460144,
+        "observedProcessArrayBuffersDeltaBytes": -4189568,
+        "blockBuilds": 136,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 8063,
+        "priceLevels": 81626,
+        "blocks": 135,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 2805544,
+        "blockBytes": 343496,
+        "typedArrayBytes": 3149040,
+        "batches": 13,
+        "normalizedMinutes": 8064,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 1.708,
+        "p95Ms": 1.944,
+        "maxMs": 2.511
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 1.512,
+        "p95Ms": 1.596,
+        "maxMs": 1.868
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.008,
+        "maxMs": 0.157
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 17.527,
+        "p95Ms": 17.691,
+        "maxMs": 17.691
+      },
+      "correctionMs": 3.14,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.761,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.11,
+          "p95Ms": 0.128,
+          "maxMs": 0.27
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.021,
+          "p95Ms": 0.032,
+          "maxMs": 0.051
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 816,
+        "typedArrayBytes": 26136
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791316800000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "captured-CL",
+      "synthetic": false,
+      "symbol": "CL",
+      "blockMinutes": 16,
+      "batches": 7,
+      "buildMs": 31.316,
+      "memory": {
+        "heapDeltaBytes": 6509248,
+        "observedProcessArrayBuffersDeltaBytes": -4158976,
+        "blockBuilds": 263,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 4102,
+        "priceLevels": 76759,
+        "blocks": 262,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 2554736,
+        "blockBytes": 691248,
+        "typedArrayBytes": 3245984,
+        "batches": 7,
+        "normalizedMinutes": 4103,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 1.711,
+        "p95Ms": 1.834,
+        "maxMs": 2.4
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 1.676,
+        "p95Ms": 1.801,
+        "maxMs": 1.976
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.187
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 7.512,
+        "p95Ms": 7.562,
+        "maxMs": 7.562
+      },
+      "correctionMs": 1.91,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.605,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.085,
+          "p95Ms": 0.105,
+          "maxMs": 0.251
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.02,
+          "p95Ms": 0.023,
+          "maxMs": 0.042
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 613,
+        "typedArrayBytes": 19640
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791316800000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "captured-CL",
+      "synthetic": false,
+      "symbol": "CL",
+      "blockMinutes": 32,
+      "batches": 7,
+      "buildMs": 29.623,
+      "memory": {
+        "heapDeltaBytes": 6382544,
+        "observedProcessArrayBuffersDeltaBytes": -2708688,
+        "blockBuilds": 135,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 4102,
+        "priceLevels": 76759,
+        "blocks": 134,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 2554736,
+        "blockBytes": 500688,
+        "typedArrayBytes": 3055424,
+        "batches": 7,
+        "normalizedMinutes": 4103,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 0.985,
+        "p95Ms": 1.117,
+        "maxMs": 1.527
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 0.92,
+        "p95Ms": 0.994,
+        "maxMs": 1.14
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.15
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 7.385,
+        "p95Ms": 7.829,
+        "maxMs": 7.829
+      },
+      "correctionMs": 1.703,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.329,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.072,
+          "p95Ms": 0.083,
+          "maxMs": 0.149
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.019,
+          "p95Ms": 0.024,
+          "maxMs": 0.041
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 613,
+        "typedArrayBytes": 19640
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791316800000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "captured-CL",
+      "synthetic": false,
+      "symbol": "CL",
+      "blockMinutes": 64,
+      "batches": 7,
+      "buildMs": 28.003,
+      "memory": {
+        "heapDeltaBytes": 6311504,
+        "observedProcessArrayBuffersDeltaBytes": -2448976,
+        "blockBuilds": 70,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 4102,
+        "priceLevels": 76759,
+        "blocks": 69,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 2554736,
+        "blockBytes": 369080,
+        "typedArrayBytes": 2923816,
+        "batches": 7,
+        "normalizedMinutes": 4103,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 0.708,
+        "p95Ms": 0.913,
+        "maxMs": 1.049
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 0.527,
+        "p95Ms": 0.584,
+        "maxMs": 0.966
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.198
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 7.588,
+        "p95Ms": 7.72,
+        "maxMs": 7.72
+      },
+      "correctionMs": 1.848,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.267,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.074,
+          "p95Ms": 0.084,
+          "maxMs": 0.171
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.019,
+          "p95Ms": 0.022,
+          "maxMs": 0.042
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 613,
+        "typedArrayBytes": 19640
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791316800000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "captured-ZN",
+      "synthetic": false,
+      "symbol": "ZN",
+      "blockMinutes": 16,
+      "batches": 1,
+      "buildMs": 1.633,
+      "memory": {
+        "heapDeltaBytes": 659656,
+        "observedProcessArrayBuffersDeltaBytes": -5793952,
+        "blockBuilds": 26,
+        "planBuilds": 202,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 390,
+        "priceLevels": 952,
+        "blocks": 25,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 39824,
+        "blockBytes": 4664,
+        "typedArrayBytes": 44488,
+        "batches": 1,
+        "normalizedMinutes": 391,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 0.029,
+        "p95Ms": 0.082,
+        "maxMs": 0.096
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 0.02,
+        "p95Ms": 0.026,
+        "maxMs": 0.085
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.002,
+        "p95Ms": 0.002,
+        "maxMs": 0.028
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 0.167,
+        "p95Ms": 1.057,
+        "maxMs": 1.057
+      },
+      "correctionMs": 0.295,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.034,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.009,
+          "p95Ms": 0.011,
+          "maxMs": 0.033
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.004,
+          "p95Ms": 0.005,
+          "maxMs": 0.012
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 13,
+        "typedArrayBytes": 440
+      },
+      "queriedRanges": 19,
+      "queryWindow": {
+        "startMs": 1757079000000,
+        "endMs": 1757102400000
+      }
+    },
+    {
+      "label": "captured-ZN",
+      "synthetic": false,
+      "symbol": "ZN",
+      "blockMinutes": 32,
+      "batches": 1,
+      "buildMs": 1.167,
+      "memory": {
+        "heapDeltaBytes": 645744,
+        "observedProcessArrayBuffersDeltaBytes": -56568,
+        "blockBuilds": 14,
+        "planBuilds": 202,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 390,
+        "priceLevels": 952,
+        "blocks": 13,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 39824,
+        "blockBytes": 2808,
+        "typedArrayBytes": 42632,
+        "batches": 1,
+        "normalizedMinutes": 391,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 0.029,
+        "p95Ms": 0.082,
+        "maxMs": 0.1
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 0.013,
+        "p95Ms": 0.017,
+        "maxMs": 0.035
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.002,
+        "p95Ms": 0.002,
+        "maxMs": 0.014
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 0.16,
+        "p95Ms": 1.044,
+        "maxMs": 1.044
+      },
+      "correctionMs": 0.31,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.022,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.008,
+          "p95Ms": 0.012,
+          "maxMs": 0.092
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.002,
+          "p95Ms": 0.002,
+          "maxMs": 0.015
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 13,
+        "typedArrayBytes": 440
+      },
+      "queriedRanges": 19,
+      "queryWindow": {
+        "startMs": 1757079000000,
+        "endMs": 1757102400000
+      }
+    },
+    {
+      "label": "captured-ZN",
+      "synthetic": false,
+      "symbol": "ZN",
+      "blockMinutes": 64,
+      "batches": 1,
+      "buildMs": 1.216,
+      "memory": {
+        "heapDeltaBytes": 651712,
+        "observedProcessArrayBuffersDeltaBytes": -77528,
+        "blockBuilds": 8,
+        "planBuilds": 202,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 390,
+        "priceLevels": 952,
+        "blocks": 7,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 39824,
+        "blockBytes": 1928,
+        "typedArrayBytes": 41752,
+        "batches": 1,
+        "normalizedMinutes": 391,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 0.035,
+        "p95Ms": 0.133,
+        "maxMs": 0.179
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 0.009,
+        "p95Ms": 0.011,
+        "maxMs": 0.022
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.002,
+        "p95Ms": 0.003,
+        "maxMs": 0.015
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 0.182,
+        "p95Ms": 1.032,
+        "maxMs": 1.032
+      },
+      "correctionMs": 0.301,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.033,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.008,
+          "p95Ms": 0.009,
+          "maxMs": 0.183
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.004,
+          "p95Ms": 0.005,
+          "maxMs": 0.017
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 0,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 13,
+        "typedArrayBytes": 440
+      },
+      "queriedRanges": 19,
+      "queryWindow": {
+        "startMs": 1757079000000,
+        "endMs": 1757102400000
+      }
+    },
+    {
+      "label": "synthetic-ES-14-calendar-days",
+      "synthetic": true,
+      "symbol": "ES",
+      "blockMinutes": 16,
+      "batches": 20,
+      "buildMs": 64.769,
+      "memory": {
+        "heapDeltaBytes": 21606088,
+        "observedProcessArrayBuffersDeltaBytes": 4035024,
+        "blockBuilds": 841,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 13200,
+        "priceLevels": 123150,
+        "blocks": 840,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 4257600,
+        "blockBytes": 1046080,
+        "typedArrayBytes": 5303680,
+        "batches": 20,
+        "normalizedMinutes": 13201,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 4.176,
+        "p95Ms": 4.392,
+        "maxMs": 4.884
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 6.965,
+        "p95Ms": 7.901,
+        "maxMs": 9.268
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.234
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 18.496,
+        "p95Ms": 22.353,
+        "maxMs": 22.353
+      },
+      "correctionMs": 4.747,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.578,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.059,
+          "p95Ms": 0.07,
+          "maxMs": 0.184
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.02,
+          "p95Ms": 0.024,
+          "maxMs": 0.046
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 200,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 349,
+        "typedArrayBytes": 11192
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791324000000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "synthetic-ES-14-calendar-days",
+      "synthetic": true,
+      "symbol": "ES",
+      "blockMinutes": 32,
+      "batches": 20,
+      "buildMs": 74.665,
+      "memory": {
+        "heapDeltaBytes": 20741040,
+        "observedProcessArrayBuffersDeltaBytes": -2261728,
+        "blockBuilds": 431,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 13200,
+        "priceLevels": 123150,
+        "blocks": 430,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 4257600,
+        "blockBytes": 760720,
+        "typedArrayBytes": 5018320,
+        "batches": 20,
+        "normalizedMinutes": 13201,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 2.58,
+        "p95Ms": 2.75,
+        "maxMs": 3.218
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 4.002,
+        "p95Ms": 4.687,
+        "maxMs": 4.926
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.031
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 22.225,
+        "p95Ms": 22.621,
+        "maxMs": 22.621
+      },
+      "correctionMs": 5.806,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.574,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.069,
+          "p95Ms": 0.089,
+          "maxMs": 0.244
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.019,
+          "p95Ms": 0.025,
+          "maxMs": 0.049
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 200,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 349,
+        "typedArrayBytes": 11192
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791324000000,
+        "endMs": 1792526400000
+      }
+    },
+    {
+      "label": "synthetic-ES-14-calendar-days",
+      "synthetic": true,
+      "symbol": "ES",
+      "blockMinutes": 64,
+      "batches": 20,
+      "buildMs": 64.419,
+      "memory": {
+        "heapDeltaBytes": 20536224,
+        "observedProcessArrayBuffersDeltaBytes": -171000,
+        "blockBuilds": 221,
+        "planBuilds": 203,
+        "cacheHits": 1000,
+        "generation": 2,
+        "minutes": 13200,
+        "priceLevels": 123150,
+        "blocks": 220,
+        "dirtyBlocks": 0,
+        "cachedQueries": 0,
+        "minuteBytes": 4257600,
+        "blockBytes": 549280,
+        "typedArrayBytes": 4806880,
+        "batches": 20,
+        "normalizedMinutes": 13201,
+        "conflicts": 0
+      },
+      "panQueries": {
+        "samples": 200,
+        "p50Ms": 1.775,
+        "p95Ms": 1.878,
+        "maxMs": 2.322
+      },
+      "priceOnlyQueries": {
+        "samples": 200,
+        "p50Ms": 2.362,
+        "p95Ms": 2.568,
+        "maxMs": 2.803
+      },
+      "cachedQueries": {
+        "samples": 1000,
+        "p50Ms": 0.007,
+        "p95Ms": 0.007,
+        "maxMs": 0.012
+      },
+      "rawReferenceQueries": {
+        "samples": 5,
+        "p50Ms": 22.447,
+        "p95Ms": 22.563,
+        "maxMs": 22.563
+      },
+      "correctionMs": 5.776,
+      "correctionBlocksRebuilt": 1,
+      "visibleWindow": {
+        "initialBuildMs": 0.445,
+        "smallPanAndQuery": {
+          "samples": 200,
+          "p50Ms": 0.069,
+          "p95Ms": 0.088,
+          "maxMs": 0.22
+        },
+        "priceOnlyQuery": {
+          "samples": 200,
+          "p50Ms": 0.02,
+          "p95Ms": 0.025,
+          "maxMs": 0.258
+        },
+        "fullRebuilds": 1,
+        "smallPans": 200,
+        "addedMinutes": 200,
+        "removedMinutes": 200,
+        "correctionUpdates": 1,
+        "prices": 349,
+        "typedArrayBytes": 11192
+      },
+      "queriedRanges": 100,
+      "queryWindow": {
+        "startMs": 1791324000000,
+        "endMs": 1792526400000
+      }
+    }
+  ]
+}

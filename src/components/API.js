@@ -62,6 +62,7 @@ const API = {
 	getStockDataForFundamentalsCharts,
 	//RAPI STUFF
 	rapi_requestBars,
+	rapi_requestVolumeProfileHistory,
 	rapi_requestLiveBars,
 	rapi_submitOrder,
 	rapi_cancelOrder,
@@ -304,10 +305,11 @@ async function getTickbarLiquidity({ start, finish, symbol = "ES", join = 1 }) {
 }
 
 async function GET(url, opts = {}) {
-	const { withCreds = false } = opts;
+	const { withCreds = false, signal } = opts;
 
 	const response = await fetch(`${REACT_APP_API_SERVER}${url}`, {
 		method: "GET",
+		...(signal ? { signal } : {}),
 		...(withCreds ? { credentials: "include" } : {}),
 	});
 	const text = await response.text();
@@ -355,6 +357,12 @@ async function rapi_cancelOrder({ basketId }) {
 
 async function rapi_requestBars({ symbol, exchange, barType, barTypePeriod, startIndex, finishIndex }) {
 	return await GET(`/API/rapi/requestBars/${symbol}/${exchange}/${barType}/${barTypePeriod}/${startIndex}/${finishIndex}`);
+}
+
+// Returns full saved batches and explicit coverage; no upstream replay or silent [] fallback.
+async function rapi_requestVolumeProfileHistory({ symbol, exchange, startMs, endMs, signal }) {
+	const query = new URLSearchParams({ startMs: String(startMs), endMs: String(endMs) });
+	return GET(`/API/rapi/volume-profile/history/${encodeURIComponent(symbol)}/${encodeURIComponent(exchange)}?${query}`, { signal });
 }
 
 async function rapi_requestBarsTimeRange({ symbol, exchange, timeframe, startDate, numDays }) {

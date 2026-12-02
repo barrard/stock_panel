@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "local-http-client-smoke-check",
+  "series": {
+    "kind": "root",
+    "symbol": "ES",
+    "exchange": "CME",
+    "contract": null
+  },
+  "requested": [
+    1792503000000,
+    1792526400000
+  ],
+  "http": {
+    "status": 200,
+    "bytes": 223232,
+    "elapsedMs": 25.99,
+    "samples": 1
+  },
+  "client": {
+    "minutes": 390,
+    "priceLevels": 5199,
+    "buildMs": 5.001,
+    "queries": [
+      {
+        "binMode": "custom",
+        "rows": 1,
+        "queryMs": 0.181
+      },
+      {
+        "binMode": "custom",
+        "rows": 10,
+        "queryMs": 0.078
+      },
+      {
+        "binMode": "auto",
+        "rows": 326,
+        "queryMs": 0.353
+      }
+    ],
+    "referenceMatched": true,
+    "volumes": {
+      "bid": 638095,
+      "ask": 634184,
+      "unclassified": 0
+    }
+  },
+  "limits": "Single local HTTP sample and Node client processing; no browser/WebGL or remote-network timing."
+}

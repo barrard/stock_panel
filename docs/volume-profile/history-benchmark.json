@@ -1,0 +1,1163 @@
+{
+  "capturedAt": "2026-10-21T06:31:34.808Z",
+  "node": "v24.12.0",
+  "scope": "Local MongoDB + controller through an isolated loopback HTTP harness; no application middleware, TLS or remote network. Five measured warm runs per window, plus first request; OS/DB cold cache not forced.",
+  "index": {
+    "name": "volume_profile_history_range_v1",
+    "key": {
+      "cacheKeyType": 1,
+      "symbol": 1,
+      "exchange": 1,
+      "barTypePeriod": 1,
+      "finishIndex": 1,
+      "startIndex": 1,
+      "cacheKey": 1
+    },
+    "ensured": false,
+    "ensureAndInspectMs": 38.14
+  },
+  "metadataAudit": {
+    "prefixedESDocuments": 6494,
+    "typedESDocuments": 6494,
+    "missingTypedKeys": 0,
+    "invalidTypedBounds": 0,
+    "boundsDifferFromKey": 0
+  },
+  "cases": [
+    {
+      "label": "session-boundary-3-minutes",
+      "startMs": 1792502940000,
+      "endMs": 1792503120000,
+      "discovery": {
+        "returned": 2,
+        "keysExamined": 3,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1792502940000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792503120000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unhintedDiscovery": {
+        "returned": 2,
+        "keysExamined": 3,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1792502940000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792503120000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "payloadPlan": {
+        "returned": 2,
+        "keysExamined": 3,
+        "documentsExamined": 2,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": 0,
+            "cacheKey": 1,
+            "startIndex": 1,
+            "finishIndex": 1,
+            "session": 1,
+            "data": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKey": 1
+              },
+              "indexName": "cacheKey_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKey": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKey": [
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sampleStagesMs": {
+        "metadata": 0.44,
+        "fetchAndBsonDecode": 9.57,
+        "validateDeduplicateAssemble": 5.78,
+        "jsonSerialize": 2.09,
+        "gzip": 5.57
+      },
+      "batches": 2,
+      "minutes": 1320,
+      "priceLevels": 12315,
+      "jsonBytes": 657644,
+      "gzipBytes": 82280,
+      "boundaryRowsRemoved": 2,
+      "issues": 0,
+      "firstLoopbackHttpMs": 34.23,
+      "loopbackHttp": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "warmRuns": 5,
+        "p50Ms": 16.54,
+        "p95Ms": 18.17,
+        "clientJsonParseP50Ms": 1.66,
+        "compression": "none"
+      }
+    },
+    {
+      "label": "recent-1-days",
+      "startMs": 1792440000000,
+      "endMs": 1792526400000,
+      "discovery": {
+        "returned": 2,
+        "keysExamined": 3,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1792440000000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792526400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unhintedDiscovery": {
+        "returned": 2,
+        "keysExamined": 3,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1792440000000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792526400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "payloadPlan": {
+        "returned": 2,
+        "keysExamined": 3,
+        "documentsExamined": 2,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": 0,
+            "cacheKey": 1,
+            "startIndex": 1,
+            "finishIndex": 1,
+            "session": 1,
+            "data": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKey": 1
+              },
+              "indexName": "cacheKey_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKey": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKey": [
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sampleStagesMs": {
+        "metadata": 0.46,
+        "fetchAndBsonDecode": 9.43,
+        "validateDeduplicateAssemble": 0.85,
+        "jsonSerialize": 1.66,
+        "gzip": 6.27
+      },
+      "batches": 2,
+      "minutes": 1320,
+      "priceLevels": 12315,
+      "jsonBytes": 657673,
+      "gzipBytes": 82283,
+      "boundaryRowsRemoved": 2,
+      "issues": 0,
+      "firstLoopbackHttpMs": 17.33,
+      "loopbackHttp": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "warmRuns": 5,
+        "p50Ms": 12.71,
+        "p95Ms": 18.11,
+        "clientJsonParseP50Ms": 1.67,
+        "compression": "none"
+      }
+    },
+    {
+      "label": "recent-7-days",
+      "startMs": 1791921600000,
+      "endMs": 1792526400000,
+      "discovery": {
+        "returned": 10,
+        "keysExamined": 11,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1791921600000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792526400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unhintedDiscovery": {
+        "returned": 10,
+        "keysExamined": 11,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1791921600000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792526400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "payloadPlan": {
+        "returned": 10,
+        "keysExamined": 11,
+        "documentsExamined": 10,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": 0,
+            "cacheKey": 1,
+            "startIndex": 1,
+            "finishIndex": 1,
+            "session": 1,
+            "data": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKey": 1
+              },
+              "indexName": "cacheKey_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKey": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKey": [
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sampleStagesMs": {
+        "metadata": 0.27,
+        "fetchAndBsonDecode": 44.85,
+        "validateDeduplicateAssemble": 2.57,
+        "jsonSerialize": 7.85,
+        "gzip": 25.74
+      },
+      "batches": 10,
+      "minutes": 6600,
+      "priceLevels": 59513,
+      "jsonBytes": 3263389,
+      "gzipBytes": 404947,
+      "boundaryRowsRemoved": 10,
+      "issues": 0,
+      "firstLoopbackHttpMs": 69.87,
+      "loopbackHttp": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "warmRuns": 5,
+        "p50Ms": 61.79,
+        "p95Ms": 72.84,
+        "clientJsonParseP50Ms": 8.12,
+        "compression": "none"
+      }
+    },
+    {
+      "label": "recent-14-days",
+      "startMs": 1791316800000,
+      "endMs": 1792526400000,
+      "discovery": {
+        "returned": 20,
+        "keysExamined": 21,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1791316800000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792526400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unhintedDiscovery": {
+        "returned": 20,
+        "keysExamined": 21,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1791316800000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1792526400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "payloadPlan": {
+        "returned": 20,
+        "keysExamined": 21,
+        "documentsExamined": 20,
+        "executionMs": 1,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": 0,
+            "cacheKey": 1,
+            "startIndex": 1,
+            "finishIndex": 1,
+            "session": 1,
+            "data": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKey": 1
+              },
+              "indexName": "cacheKey_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKey": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKey": [
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791324000000-1791379800000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791324000000-1791379800000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791379800000-1791403200000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791379800000-1791403200000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791410400000-1791466200000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791410400000-1791466200000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791466200000-1791489600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791466200000-1791489600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791496800000-1791552600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791496800000-1791552600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791552600000-1791576000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791552600000-1791576000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791756000000-1791811800000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791756000000-1791811800000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791811800000-1791835200000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791811800000-1791835200000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791842400000-1791898200000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791842400000-1791898200000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791898200000-1791921600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791898200000-1791921600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791928800000-1791984600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1791984600000-1792008000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792015200000-1792071000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792071000000-1792094400000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792101600000-1792157400000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792157400000-1792180800000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792360800000-1792416600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792416600000-1792440000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792447200000-1792503000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1792503000000-1792526400000\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sampleStagesMs": {
+        "metadata": 0.51,
+        "fetchAndBsonDecode": 70.31,
+        "validateDeduplicateAssemble": 3.92,
+        "jsonSerialize": 15.27,
+        "gzip": 46.36
+      },
+      "batches": 20,
+      "minutes": 13200,
+      "priceLevels": 102747,
+      "jsonBytes": 6270904,
+      "gzipBytes": 739396,
+      "boundaryRowsRemoved": 20,
+      "issues": 0,
+      "firstLoopbackHttpMs": 122.24,
+      "loopbackHttp": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "warmRuns": 5,
+        "p50Ms": 114.06,
+        "p95Ms": 115.62,
+        "clientJsonParseP50Ms": 15.73,
+        "compression": "none"
+      }
+    },
+    {
+      "label": "historical-7-days",
+      "startMs": 1772409600000,
+      "endMs": 1773014400000,
+      "discovery": {
+        "returned": 11,
+        "keysExamined": 335,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1772409600000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1773014400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "unhintedDiscovery": {
+        "returned": 11,
+        "keysExamined": 335,
+        "documentsExamined": 0,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "LIMIT",
+          "limitAmount": 65,
+          "inputStage": {
+            "stage": "PROJECTION_COVERED",
+            "transformBy": {
+              "_id": 0,
+              "cacheKey": 1,
+              "startIndex": 1,
+              "finishIndex": 1
+            },
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKeyType": 1,
+                "symbol": 1,
+                "exchange": 1,
+                "barTypePeriod": 1,
+                "finishIndex": 1,
+                "startIndex": 1,
+                "cacheKey": 1
+              },
+              "indexName": "volume_profile_history_range_v1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKeyType": [],
+                "symbol": [],
+                "exchange": [],
+                "barTypePeriod": [],
+                "finishIndex": [],
+                "startIndex": [],
+                "cacheKey": []
+              },
+              "isUnique": false,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKeyType": [
+                  "[\"VolumeProfileMinuteBars\", \"VolumeProfileMinuteBars\"]"
+                ],
+                "symbol": [
+                  "[\"ES\", \"ES\"]"
+                ],
+                "exchange": [
+                  "[\"CME\", \"CME\"]"
+                ],
+                "barTypePeriod": [
+                  "[1, 1]"
+                ],
+                "finishIndex": [
+                  "(1772409600000.0, inf.0]"
+                ],
+                "startIndex": [
+                  "[-inf.0, 1773014400000.0)"
+                ],
+                "cacheKey": [
+                  "[MinKey, MaxKey]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "payloadPlan": {
+        "returned": 11,
+        "keysExamined": 12,
+        "documentsExamined": 11,
+        "executionMs": 0,
+        "winningPlan": {
+          "isCached": false,
+          "stage": "PROJECTION_SIMPLE",
+          "transformBy": {
+            "_id": 0,
+            "cacheKey": 1,
+            "startIndex": 1,
+            "finishIndex": 1,
+            "session": 1,
+            "data": 1
+          },
+          "inputStage": {
+            "stage": "FETCH",
+            "inputStage": {
+              "stage": "IXSCAN",
+              "keyPattern": {
+                "cacheKey": 1
+              },
+              "indexName": "cacheKey_1",
+              "isMultiKey": false,
+              "multiKeyPaths": {
+                "cacheKey": []
+              },
+              "isUnique": true,
+              "isSparse": false,
+              "isPartial": false,
+              "indexVersion": 2,
+              "direction": "forward",
+              "indexBounds": {
+                "cacheKey": [
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772406000000-1772461800000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772406000000-1772461800000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772461800000-1772485200000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772461800000-1772485200000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772492400000-1772548200000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772492400000-1772548200000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772548200000-1772571600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772548200000-1772571600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772578800000-1772634600000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772578800000-1772634600000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772634600000-1772658000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772634600000-1772658000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772665200000-1772721000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772665200000-1772721000000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772721000000-1772744400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772721000000-1772744400000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772751600000-1772807400000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772751600000-1772807400000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1772807400000-1772830800000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1772807400000-1772830800000\"]",
+                  "[\"RequestVolumeProfileMinuteBars-ES-CME-1-1773007200000-1773063000000\", \"RequestVolumeProfileMinuteBars-ES-CME-1-1773007200000-1773063000000\"]"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "sampleStagesMs": {
+        "metadata": 0.79,
+        "fetchAndBsonDecode": 24.74,
+        "validateDeduplicateAssemble": 2.24,
+        "jsonSerialize": 7.08,
+        "gzip": 25.59
+      },
+      "batches": 11,
+      "minutes": 4416,
+      "priceLevels": 67212,
+      "jsonBytes": 2586158,
+      "gzipBytes": 373175,
+      "boundaryRowsRemoved": 6,
+      "issues": 0,
+      "firstLoopbackHttpMs": 49.02,
+      "loopbackHttp": {
+        "statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "warmRuns": 5,
+        "p50Ms": 49,
+        "p95Ms": 53.81,
+        "clientJsonParseP50Ms": 6.48,
+        "compression": "none"
+      }
+    }
+  ]
+}

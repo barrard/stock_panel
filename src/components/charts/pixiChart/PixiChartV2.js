@@ -10,10 +10,12 @@ import DrawMajorRunnerMarkers from "./components/DrawMajorRunnerMarkers";
 import DrawDepthCues, { MAX_DEPTH_CUES } from "./components/DrawDepthCues";
 import { useDepthCueHistory } from "../hooks/useDepthCueHistory";
 import DrawSuperTrend from "../drawFunctions/DrawSuperTrend";
+import DrawVolumeProfile from "../drawFunctions/DrawVolumeProfile";
 import DrawMovingAverages from "../drawFunctions/DrawMovingAverages";
 import DrawExtremaAnalysis from "../drawFunctions/DrawExtremaAnalysis";
 import { createDefaultExtremaIndicators, EXTREMA_INDICATOR_IDS } from "../drawFunctions/extremaAnalysisConfig";
 import { loadSavedIndicatorOptions, saveIndicatorOptions } from "../drawFunctions/indicatorOptionsStorage";
+import { createVolumeProfileIndicator, normalizeVolumeProfileOptions } from "../volumeProfile/volumeProfileOptions";
 import IndicatorsBtns from "./components/IndicatorsBtns";
 import SymbolBtns from "./components/SymbolBtns";
 import TimeFrameBtns from "./components/TimeFrameBtns";
@@ -31,7 +33,6 @@ import { buildDepthLowerIndicators, createCandlesWithMovingAverageDrawFn } from 
 import handleTimeRangeChange from "./components/handleTimeRangeChange";
 import { areRelatedFuturesSymbols } from "./components/futuresSymbolFamily";
 // import { liquidityHeatMapConfig } from "./components/indicatorConfigs";
-// import drawStrikes from "./drawStrikes";
 // import MonteCarloCone from "./monteCarloSimulation";
 // import TimeframeSelector from "./spyOptionsComponents/TimeframeSelector";
 // import IndicatorSelector from "../../../reusableChartComponents/IndicatorSelector";
@@ -219,6 +220,7 @@ const PixiChartV2 = (props) => {
 	//controls various indicators
 	const [indicators, setIndicators] = useState([
 		liquidityHeatMapConfig,
+		createVolumeProfileIndicator(),
 		{
 			id: "orders",
 			name: "Orders",
@@ -304,10 +306,12 @@ const PixiChartV2 = (props) => {
 					);
 					const updatedIndicator = {
 						...ind,
-						options: { ...ind.options, ...newOptions },
+						options: indicatorId === "volumeProfile"
+							? { ...normalizeVolumeProfileOptions({ ...ind.options, ...newOptions }), fields: ind.options.fields }
+							: { ...ind.options, ...newOptions },
 					};
 
-					if (EXTREMA_INDICATOR_IDS.includes(indicatorId) || indicatorId === "depthSignals") {
+					if (EXTREMA_INDICATOR_IDS.includes(indicatorId) || indicatorId === "depthSignals" || indicatorId === "volumeProfile") {
 						saveIndicatorOptions(indicatorId, updatedIndicator.options);
 					}
 
@@ -323,7 +327,7 @@ const PixiChartV2 = (props) => {
 						}
 
 						if (instance.setOptions) {
-							instance.setOptions(newOptions);
+							instance.setOptions(indicatorId === "volumeProfile" ? updatedIndicator.options : newOptions);
 						}
 
 						// Update color scheme if changed
@@ -356,6 +360,7 @@ const PixiChartV2 = (props) => {
 
 	// Get indicator configs
 	const liquidityHeatmapIndicator = indicators.find((ind) => ind.id === "liquidityHeatmap");
+	const volumeProfileIndicator = indicators.find((ind) => ind.id === "volumeProfile");
 	const ordersIndicator = indicators.find((ind) => ind.id === "orders");
 	const depthSignalsIndicator = indicators.find((ind) => ind.id === "depthSignals");
 	const depthCuesIndicator = indicators.find((ind) => ind.id === "depthCues");
@@ -412,6 +417,20 @@ const PixiChartV2 = (props) => {
 		},
 		setIndicators,
 		dependencies: [timeframe],
+	});
+
+	// Keep the profile index across ordinary candle updates; reset for chart/series identity changes.
+	useIndicator({
+		indicator: volumeProfileIndicator,
+		pixiDataRef,
+		createInstance: (pixiData) => new DrawVolumeProfile(pixiData, {
+			series: { kind: "root", symbol: symbol.value, exchange: symbol.exchange, contract: null },
+			options: volumeProfileIndicator.options,
+			socket: Socket,
+			contract: fullSymbol,
+		}),
+		setIndicators,
+		dependencies: [Socket, symbol.value, symbol.exchange, fullSymbol, timeframe],
 	});
 
 	// Use the useIndicator hook for orders
