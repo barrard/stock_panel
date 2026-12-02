@@ -339,6 +339,48 @@ instance.cleanup();
 
 See `DrawSuperTrend.js` for a complete example implementation.
 
+**5. Surviving chart resizes:**
+
+`GenericDataHandler.resize()` destroys the whole stage and rebuilds fresh layers. Anything added with
+`addToLayer()` outside `init()` is treated as an overlay: it is lifted off before the stage is cleared and re-added
+to the new layers. An indicator that adds its graphics with `addToLayer()` therefore needs no resize handling of its
+own. Graphics added straight to a layer container (`layers[n].addChild`) or the stage are not tracked and will be
+destroyed. Remove graphics with `removeFromLayer()`, so the chart stops carrying them. (The `destroyed` checks in
+`DrawMovingAverages`/`DrawVWAP` predate this and are now just a fallback.)
+
+**6. Data may not be loaded yet:**
+
+With saved settings (below), an indicator can be enabled before the first fetch lands. If `createInstance` returns
+`null` when `ohlcDatas` is empty, put something in the `useIndicator` dependencies that changes when data arrives,
+for example `hasChartData` (`ohlcData.length > 0`) in `PixiChartV2`. Otherwise it is never retried.
+
+## Saved Chart Settings (localStorage)
+
+Settings that survive a refresh go through `src/components/charts/chartLayoutStorage.js`. All keys share the
+`chartSettings:` prefix, and `clearChartSettings()` (the "Reset layout" button) removes them all.
+
+*   **The page owns layout.** `PixiChart.js` saves the active tab, the symbol and every resizable panel group. A chart
+    component never saves its own size.
+*   **Panel layouts:** spread `usePanelLayout("unique-group-id")` onto a react-resizable-panels `Group`, and give
+    every `Panel` inside it a stable `id`. Saved layouts are keyed by panel id.
+    ```jsx
+    const sideLayout = usePanelLayout("futures-side");
+    <PanelGroup orientation="vertical" {...sideLayout}>
+        <Panel id="spy-panel" defaultSize={50}>...</Panel>
+        <PanelResizeHandle />
+        <Panel id="backtest-panel" defaultSize={50}>...</Panel>
+    </PanelGroup>
+    ```
+*   **Chart settings:** `PixiChartV2` saves its timeframe and enabled indicators only when the page passes a
+    `settingsKey` prop (the futures page uses `"futures-main-chart"`). Without one it saves nothing and starts on 1m.
+    Use a different key for each chart instance.
+*   **Restore into initial state** (`useState(() => loadSetting(...))`), not in an effect, so the first fetch is
+    already for the saved symbol and timeframe.
+*   Simple values: `loadSetting(key, fallback)` / `saveSetting(key, value)`. Validate what you load, because a saved
+    value can outlive the code that wrote it.
+*   Indicator *options* (periods, presets, ...) are separate: they are saved by `saveIndicatorOptions` in
+    `indicatorOptionsStorage.js`.
+
 ## Chart Background Patterns
 
 `GenericPixiChart` supports drawing custom background patterns to visually distinguish different time periods or market conditions. This is implemented through a session-based pre-calculation pattern for optimal performance.
