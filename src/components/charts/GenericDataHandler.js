@@ -35,6 +35,8 @@ export default class GenericDataHandler {
         barLabel = "start",
     }) {
         this.name = name;
+        // Indicator overlays added via addToLayer, mapped to their layer number (see detachOverlays)
+        this.overlayLayers = new Map();
         this.lowerIndicators = lowerIndicators;
         this.options = options;
         this.usesLabelSizing = true; // PixiAxis: use shared scaled label sizing (chartLabelSizing.js)
@@ -942,12 +944,39 @@ export default class GenericDataHandler {
         const layerContainer = this.layers[layerNumber];
         if (layerContainer) {
             layerContainer.addChild(gfx);
+            // Anything added outside init() belongs to an indicator/overlay, not the chart.
+            // Remember it so a resize (which rebuilds every layer) can carry it over.
+            if (!this._buildingStage && gfx) this.overlayLayers.set(gfx, layerNumber);
         } else {
             console.error(`Layer ${layerNumber} does not exist.`);
         }
     }
 
+    // resize() destroys the whole stage and builds fresh layers. Lift indicator overlays off
+    // first so they aren't destroyed with it; reattachOverlays() puts them back afterwards.
+    detachOverlays() {
+        this.overlayLayers.forEach((layerNumber, gfx) => {
+            if (gfx.destroyed) {
+                this.overlayLayers.delete(gfx);
+                return;
+            }
+            gfx.parent?.removeChild(gfx);
+        });
+    }
+
+    reattachOverlays() {
+        this.overlayLayers.forEach((layerNumber, gfx) => {
+            const layerContainer = this.layers[layerNumber];
+            if (gfx.destroyed || !layerContainer) {
+                this.overlayLayers.delete(gfx);
+                return;
+            }
+            if (!gfx.parent) layerContainer.addChild(gfx);
+        });
+    }
+
     removeFromLayer(layerNumber, gfx) {
+        this.overlayLayers.delete(gfx);
         const layerContainer = this.layers[layerNumber];
         if (gfx?.parent) {
             if (layerContainer && gfx.parent === layerContainer) {
@@ -1518,6 +1547,7 @@ export default class GenericDataHandler {
             this.mainChartContainerHeight = mainChartContainerHeight;
         }
 
+        this.detachOverlays();
         this.clearStage();
 
         this.init();
@@ -1537,6 +1567,8 @@ export default class GenericDataHandler {
     }
 
     init() {
+        // Layer adds during init() are the chart's own graphics, rebuilt on every init
+        this._buildingStage = true;
         this.slicedHighest = null;
         this.slicedLowest = null;
         this.slicedHighestIdx = null;
@@ -1561,6 +1593,8 @@ export default class GenericDataHandler {
         this.initLowerIndicators();
         this.setHitArea();
         this.drawCrossHair();
+        this._buildingStage = false;
+        this.reattachOverlays();
 
         // Initialize chart state, graphics, etc.
         this.initialized = true;
@@ -2347,6 +2381,9 @@ export default class GenericDataHandler {
         if (!this.pixiApp?.stage) return console.log("no stage");
         this.crosshair = true;
 
+        // The crosshair is the chart's own (rebuilt by init), not an overlay to carry across resizes
+        const wasBuildingStage = this._buildingStage;
+        this._buildingStage = true;
         this.addToLayer(3, this.crossHairXGfx);
         this.addToLayer(3, this.crossHairYGfx);
         if (this.sendOrder) {
@@ -2361,6 +2398,7 @@ export default class GenericDataHandler {
         this.addToLayer(3, this.dateTxtTopLabel);
         this.addToLayer(4, this.priceTxtLabel);
         this.addToLayer(4, this.percentTxtLabel);
+        this._buildingStage = wasBuildingStage;
     }
 
     hideCrosshair() {
@@ -2384,6 +2422,7 @@ export default class GenericDataHandler {
         // this.ohlcDatas.length = 0;
         this.clearLoadingOverlay();
         this.resetLoadingOverlay(true);
+        this.overlayLayers.clear();
         this.initialized = false;
     }
 
