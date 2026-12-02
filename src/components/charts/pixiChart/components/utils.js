@@ -445,6 +445,12 @@ export function parseBarTypeTimeFrame({ barType, barTypePeriod }) {
     return timeBerBar * barTypePeriod * 500;
 }
 
+const isLongLike = (value) =>
+    value !== null && typeof value === "object" && typeof value.low === "number" && typeof value.high === "number";
+
+const longToNumber = ({ low, high, unsigned }) =>
+    unsigned ? (high >>> 0) * 4294967296 + (low >>> 0) : high * 4294967296 + (low >>> 0);
+
 export function normalizeBarData(bars = []) {
     if (!Array.isArray(bars)) return [];
 
@@ -453,12 +459,14 @@ export function normalizeBarData(bars = []) {
             if (!bar) return null;
             const normalized = { ...bar };
 
-            if (normalized.volume?.low !== undefined) {
-                normalized.volume = normalized.volume.low;
-            } else if (normalized.askVolume || normalized.bidVolume) {
-                const askVolume = normalized.askVolume?.low ?? 0;
-                const bidVolume = normalized.bidVolume?.low ?? 0;
-                normalized.volume = askVolume + bidVolume;
+            // Older bars come back as protobuf Longs ({ low, high, unsigned }) for
+            // volume/askVolume/bidVolume/numTrades; newer ones are plain numbers.
+            for (const key of Object.keys(normalized)) {
+                if (isLongLike(normalized[key])) normalized[key] = longToNumber(normalized[key]);
+            }
+
+            if (!Number.isFinite(normalized.volume) && (normalized.askVolume || normalized.bidVolume)) {
+                normalized.volume = (Number(normalized.askVolume) || 0) + (Number(normalized.bidVolume) || 0);
             }
 
             if (typeof normalized.datetime === "number" && normalized.datetime < 1e12) {

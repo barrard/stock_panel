@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import GenericPixiChart from "./charts/GenericPixiChart";
 import API from "./API";
+import { normalizeBarData } from "./charts/pixiChart/components/utils";
 import DrawDepthSignals from "./charts/pixiChart/components/DrawDepthSignals";
 import {
 	createDualHistogramDrawFn,
@@ -549,7 +550,7 @@ export default function DepthMetricsTuningPage({ Socket }) {
 				lastBar: Array.isArray(liveBars) && liveBars.length ? liveBars[liveBars.length - 1] : null,
 			});
 
-			const normalizedBars = Array.isArray(liveBars) ? liveBars.map(normalizeBar).sort((a, b) => a.datetime - b.datetime) : [];
+			const normalizedBars = Array.isArray(liveBars) ? normalizeBarData(liveBars).map(normalizeBar).sort((a, b) => a.datetime - b.datetime) : [];
 
 			if (!normalizedBars.length) {
 				console.warn("[DepthMetricsTuning] No OHLC bars returned");

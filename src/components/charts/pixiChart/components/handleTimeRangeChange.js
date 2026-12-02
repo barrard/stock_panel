@@ -1,4 +1,4 @@
-import { barTypeToTimeframe } from "./utils";
+import { barTypeToTimeframe, normalizeBarData } from "./utils";
 import API from "../../../API";
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -70,20 +70,7 @@ const handleTimeRangeChange = async ({ startTime, endTime, numDays, barType, bar
             numDays: effectiveNumDays !== undefined ? effectiveNumDays : undefined,
         });
 
-        const normalizeBars = (bars = []) => {
-            if (!Array.isArray(bars)) return [];
-            return bars.map((bar) => {
-                const normalized = { ...bar };
-                if (typeof normalized.datetime === "number") {
-                    // API sometimes sends seconds; convert to ms when needed
-                    normalized.datetime = normalized.datetime > 1e12 ? normalized.datetime : normalized.datetime * 1000;
-                }
-                if (normalized.volume?.low !== undefined) {
-                    normalized.volume = normalized.volume.low;
-                }
-                return normalized;
-            });
-        };
+        const normalizeBars = normalizeBarData;
 
         const dateToBars = new Map();
 

@@ -530,13 +530,12 @@ const PixiChartV2 = (props) => {
 				setIsLoading(true);
 				console.log(`[PixiChartV2] Fetching live data for ${symbol.value} ${timeframe}`);
 
-				const liveData = await API.rapi_requestLiveBars({
-					// barType,
-					// barTypePeriod,
-					timeframe,
-					symbol: symbol.value,
-					// exchange: getExchangeFromSymbol(symbol),
-				});
+				const liveData = normalizeBarData(
+					await API.rapi_requestLiveBars({
+						timeframe,
+						symbol: symbol.value,
+					}),
+				);
 
 				if (replaceData) {
 					// Replace data completely (for timeframe changes)

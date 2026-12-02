@@ -10,6 +10,7 @@ import DrawSessionRangeZones from "../../drawFunctions/DrawSessionRangeZones";
 import DrawSuperTrend from "../../drawFunctions/DrawSuperTrend";
 import IndicatorSelector from "../../reusableChartComponents/IndicatorSelector";
 import API from "../../../API";
+import { normalizeBarData } from "../../pixiChart/components/utils";
 // import { getExchangeFromSymbol } from "../../pixiChart/components/utils";
 const BackTestChartGeneric = (props) => {
     const { width, height, symbol = "ES", Socket, data, timeframe = "30m" } = props;
@@ -264,10 +265,12 @@ const BackTestChartGeneric = (props) => {
     }, [data]);
 
     async function fetchLiveDataAndUpdate(data) {
-        const liveData = await API.rapi_requestLiveBars({
-            timeframe,
-            symbol: symbol,
-        });
+        const liveData = normalizeBarData(
+            await API.rapi_requestLiveBars({
+                timeframe,
+                symbol: symbol,
+            }),
+        );
         //merge and remove duplicate datetime with data.bars
         const mergedBars = [...data.bars, ...liveData].reduce((acc, bar) => {
             if (!acc.find((b) => b.datetime === bar.datetime)) {
