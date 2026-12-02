@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import GenericPixiChart from "../../../GenericPixiChart";
 import API from "../../../../API";
-// import drawStrikes from "./drawStrikes";
 // import MonteCarloCone from "./monteCarloSimulation";
 const OptionContractChart = (props) => {
     const {

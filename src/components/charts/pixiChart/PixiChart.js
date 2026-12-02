@@ -1176,7 +1176,8 @@ export default function PixiChart({ Socket }) {
 		);
 	}, [embeddedBacktestData, Socket, symbol.value]);
 
-	const SpyPanelMemo = useMemo(() => <SpyPanel Socket={Socket} height={260} />, [Socket]);
+	// Same main-chart height as the futures chart (mainChartProps.height)
+	const SpyPanelMemo = useMemo(() => <SpyPanel Socket={Socket} height={400} />, [Socket]);
 
 	const symbolData = useMemo(() => fullSymbols.find((s) => s.baseSymbol === symbolInput.value), [fullSymbols, symbolInput.value]);
 	const tradeWindowLastTrade = useMemo(

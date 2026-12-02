@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import styled from "styled-components";
 import { GiPerspectiveDiceSixFacesRandom, GiScales, GiAmplitude } from "react-icons/gi";
-import { MdShowChart, MdFormatAlignJustify } from "react-icons/md";
-import { eastCoastTime } from "../../../../../indicators/indicatorHelpers/IsMarketOpen";
+import { MdShowChart, MdFormatAlignJustify, MdEqualizer, MdMultilineChart } from "react-icons/md";
 import SpyChart, { defaultSpyIndicators } from "./SpyChart";
+import { GEX_METRICS, GEX_SIDES } from "./DrawGexStrikes";
 
 // Only the timeframes the server actually ships in the "spyCandles" payload
 // (see TD_service_lite services/TD_Socket.js -> getSpyCandles handler).
@@ -17,6 +17,8 @@ const TIMEFRAMES = [
 const INDICATOR_ICONS = {
     monteCarlo: <GiPerspectiveDiceSixFacesRandom />,
     strikes: <MdFormatAlignJustify />,
+    gexTotal: <MdEqualizer />,
+    gexFlow: <MdMultilineChart />,
     movingAverages: <MdShowChart />,
     vwap: <GiScales />,
     fibonacci: <GiAmplitude />,
@@ -62,50 +64,26 @@ const ToolbarButton = styled.button`
     }
 `;
 
-const ExpirationSelect = styled.select`
-    background: #1e1e1e;
-    color: #ccc;
-    border: 1px solid #444;
-    border-radius: 3px;
-    font-size: 11px;
-    padding: 3px 6px;
-    cursor: pointer;
-`;
-
-function formatExpiration(expKey) {
-    const [date, days] = expKey.split(":");
-    const dateObj = new Date(date);
-    const estObj = eastCoastTime(date);
-    const monthShort = dateObj.toLocaleDateString("en-US", { month: "short" });
-    return `${monthShort} ${estObj.date} (${days}d)`;
-}
-
 /**
  * Self-contained SPY chart panel for the main (futures) page.
  *
- * Owns the option-chain socket feed and the toolbar state (timeframe, indicators,
- * calls/puts) so the controls can live above the chart instead of inside it.
+ * Owns the toolbar state (timeframe, indicators, GEX strike-line metric/side) so the
+ * controls can live above the chart instead of inside it.
  */
 export default function SpyPanel({ Socket, height = 300 }) {
-    const [callsData, setCallsData] = useState(null);
-    const [putsData, setPutsData] = useState(null);
     const [spyLevelOne, setSpyLevelOne] = useState(null);
-    const [selectedExpiration, setSelectedExpiration] = useState(null);
 
-    const [callsOrPuts, setCallsOrPuts] = useState("CALLS");
     const [timeframe, setTimeframe] = useState("spy1MinData");
     const [indicators, setIndicators] = useState(defaultSpyIndicators);
+    const [gexMetric, setGexMetric] = useState("gex");
+    const [gexSide, setGexSide] = useState("net");
+    const strikesEnabled = indicators.find((ind) => ind.id === "strikes")?.enabled;
 
     const toggleIndicator = (id) => {
         setIndicators((prev) => prev.map((ind) => (ind.id === id ? { ...ind, enabled: !ind.enabled } : ind)));
     };
 
     useEffect(() => {
-        Socket.on("spyOptionSnaps", (d) => {
-            setCallsData(d?.callExpDateMap);
-            setPutsData(d?.putExpDateMap);
-        });
-
         Socket.on("spyLevelOne", (d) => {
             setSpyLevelOne(d);
         });
@@ -113,36 +91,16 @@ export default function SpyPanel({ Socket, height = 300 }) {
 
         return () => {
             releaseLevelOne();
-            Socket.off("spyOptionSnaps");
             Socket.off("spyLevelOne");
         };
     }, [Socket]);
 
-    // Default to the nearest expiration
-    useEffect(() => {
-        if (!selectedExpiration && callsData) {
-            setSelectedExpiration(Object.keys(callsData)[0]);
-        }
-    }, [selectedExpiration, callsData]);
-
-    const expirations = useCallback(() => {
-        const callExps = callsData ? Object.keys(callsData) : [];
-        const putExps = putsData ? Object.keys(putsData) : [];
-        return [...new Set([...callExps, ...putExps])].sort();
-    }, [callsData, putsData])();
-
-    const getCurrentStrikeData = useCallback(() => {
-        if (!selectedExpiration) return { callsCurrentData: {}, putsCurrentData: {} };
-        return {
-            callsCurrentData: callsData?.[selectedExpiration] || {},
-            putsCurrentData: putsData?.[selectedExpiration] || {},
-        };
-    }, [callsData, putsData, selectedExpiration]);
-
     return (
         <>
-            {/* No bootstrap "row": its children go 100% wide, which stacked every group on its own line */}
-            <div className="platform-toolbar" style={{ flexWrap: "wrap", rowGap: "4px" }}>
+            {/* Not a div: App.css turns every div directly inside .chart-panel (and the divs inside
+                that) into a full-height column, which stacked each toolbar group on its own row.
+                No bootstrap "row" either - its children go 100% wide. Overflow scrolls sideways. */}
+            <header className="platform-toolbar">
                 <SegmentGroup>
                     {TIMEFRAMES.map((tf) => (
                         <ToolbarButton key={tf.value} active={timeframe === tf.value} onClick={() => setTimeframe(tf.value)}>
@@ -168,52 +126,39 @@ export default function SpyPanel({ Socket, height = 300 }) {
                     ))}
                 </div>
 
-                <div className="toolbar-divider" />
-
-                <div className="toolbar-group">
-                    <ToolbarButton
-                        active={callsOrPuts === "CALLS"}
-                        activeColor="#10b981"
-                        onClick={() => setCallsOrPuts("CALLS")}
-                    >
-                        CALLS
-                    </ToolbarButton>
-                    <ToolbarButton active={callsOrPuts === "PUTS"} activeColor="#ef4444" onClick={() => setCallsOrPuts("PUTS")}>
-                        PUTS
-                    </ToolbarButton>
-                </div>
-
-                {expirations.length > 0 && (
+                {strikesEnabled && (
                     <>
                         <div className="toolbar-divider" />
-                        <div className="toolbar-group">
-                            <ExpirationSelect
-                                value={selectedExpiration || ""}
-                                onChange={(e) => setSelectedExpiration(e.target.value)}
-                            >
-                                {expirations.map((expKey) => (
-                                    <option key={expKey} value={expKey}>
-                                        {formatExpiration(expKey)}
-                                    </option>
-                                ))}
-                            </ExpirationSelect>
-                        </div>
+                        <SegmentGroup title="Strike line metric">
+                            {GEX_METRICS.map((m) => (
+                                <ToolbarButton key={m.value} active={gexMetric === m.value} onClick={() => setGexMetric(m.value)}>
+                                    {m.label}
+                                </ToolbarButton>
+                            ))}
+                        </SegmentGroup>
+                        <SegmentGroup title="Strike line side">
+                            {GEX_SIDES.map((sd) => (
+                                <ToolbarButton key={sd.value} active={gexSide === sd.value} onClick={() => setGexSide(sd.value)}>
+                                    {sd.label}
+                                </ToolbarButton>
+                            ))}
+                        </SegmentGroup>
                     </>
                 )}
-            </div>
+            </header>
 
             <SpyChart
                 height={height}
                 Socket={Socket}
                 spyLevelOne={spyLevelOne}
-                getCurrentStrikeData={getCurrentStrikeData}
-                callsOrPuts={callsOrPuts}
-                callsData={callsData}
-                putsData={putsData}
                 timeframe={timeframe}
                 setTimeframe={setTimeframe}
                 indicators={indicators}
                 setIndicators={setIndicators}
+                gexMetric={gexMetric}
+                setGexMetric={setGexMetric}
+                gexSide={gexSide}
+                setGexSide={setGexSide}
                 hideControls={true}
             />
         </>

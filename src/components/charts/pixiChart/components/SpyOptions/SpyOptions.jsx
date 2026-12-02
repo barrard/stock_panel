@@ -1,8 +1,7 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { eastCoastTime } from "../../../../../indicators/indicatorHelpers/IsMarketOpen";
 import SpyChart from "./SpyChart";
 import { timeScaleValues, priceScaleValues, compileOrders, currencyFormatter } from "../utils.js";
-import CallsPutsToggle from "./CallsOrPutsToggle";
 import {
     Container,
     TabsContainer,
@@ -90,7 +89,6 @@ function cleanOptionBookData(levels) {
 export default function SpyOptions({ Socket }) {
     const [callsData, setCallsData] = useState(null);
     const [putsData, setPutsData] = useState(null);
-    const [callsOrPuts, setCallsOrPuts] = useState("CALLS");
     const [selectedExpiration, setSelectedExpiration] = useState(null);
     const [underlyingData, setUnderlyingData] = useState(null);
     const [lvl2Data, setLvl2Data] = useState({});
@@ -197,26 +195,6 @@ export default function SpyOptions({ Socket }) {
         return allStrikes.sort((a, b) => b - a);
     };
 
-    //get list of strikeprices and current price
-    // function getCurrentStrikeData() {
-    //     const callsCurrentData = getCurrentCallsData();
-    //     const putsCurrentData = getCurrentPutsData();
-    //     return {
-    //         callsCurrentData,
-    //         putsCurrentData,
-    //     };
-    // }
-
-    const getCurrentStrikeData = useCallback(() => {
-        const callsCurrentData = getCurrentCallsData();
-        const putsCurrentData = getCurrentPutsData();
-
-        return {
-            callsCurrentData,
-            putsCurrentData,
-        };
-    }, [callsData, selectedExpiration, putsData, callsOrPuts]);
-
     // console.log(getCurrentPutsData());
     const spyChartData = {
         // candleData: candleData.spy1MinData,
@@ -224,12 +202,6 @@ export default function SpyOptions({ Socket }) {
         width: 600,
         spyLevelOne,
         Socket,
-        getCurrentStrikeData,
-        callsOrPuts,
-        callsData,
-        putsData,
-        underlyingData,
-        lvl2Data,
     };
 
     const strikePrices = getStrikePrices();
@@ -242,7 +214,6 @@ export default function SpyOptions({ Socket }) {
                 <ChartSubtitle>Real-time price chart will go here</ChartSubtitle>
             </ChartPlaceholder> */}
 
-            <CallsPutsToggle callsOrPuts={callsOrPuts} setCallsOrPuts={setCallsOrPuts} />
             <SpyChart {...spyChartData} />
             {/* Expiration Tabs */}
             <TabsContainer>

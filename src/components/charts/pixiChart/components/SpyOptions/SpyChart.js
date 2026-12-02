@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import GenericPixiChart from "../../../GenericPixiChart";
-import drawStrikes from "./drawStrikes";
+import DrawGexStrikes, { GEX_METRICS, GEX_SIDES } from "./DrawGexStrikes";
+import useSpyGex from "./useSpyGex";
+import { netGexPane, gexFlowPanes, stampGexTotals } from "./gexTotalPane";
 import MonteCarloCone from "./monteCarloSimulation";
 import TimeframeSelector from "./spyOptionsComponents/TimeframeSelector";
 import IndicatorSelector from "../../../reusableChartComponents/IndicatorSelector";
@@ -48,7 +50,11 @@ const buildBucket = (minuteBars, bucketStart, frameMs) => {
 
 export const defaultSpyIndicators = [
     { id: "monteCarlo", name: "Monte Carlo", enabled: false, drawFunctionKey: "drawHistogramHeatmap", instanceRef: null },
-    { id: "strikes", name: "Strike Lines", enabled: false, drawFunctionKey: "drawAllStrikeLines", instanceRef: null },
+    // 0DTE strike lines from the live GEX feed; the chain is only streamed while this is on
+    { id: "strikes", name: "GEX Strike Lines", enabled: false, drawFunctionKey: "drawGexStrikes", instanceRef: null, layer: 0 },
+    // Lower panes, not overlays - toggling them rebuilds the chart with the panes added/removed
+    { id: "gexTotal", name: "Net GEX Pane", enabled: false },
+    { id: "gexFlow", name: "GEX Flow Panes (Call/Put GEX, Vol, OI, P/C Vol)", enabled: false },
     {
         id: "movingAverages",
         name: "Moving Averages",
@@ -70,17 +76,15 @@ const SpyChart = (props) => {
         Socket,
         fullSymbolRef,
         spyLevelOne,
-        getCurrentStrikeData,
-        callsOrPuts,
-        callsData,
-        putsData,
-        underlyingData,
-        lvl2Data,
         // Optional controlled props - when supplied the parent owns the toolbar state
         timeframe: timeframeProp,
         setTimeframe: setTimeframeProp,
         indicators: indicatorsProp,
         setIndicators: setIndicatorsProp,
+        gexMetric: gexMetricProp,
+        setGexMetric: setGexMetricProp,
+        gexSide: gexSideProp,
+        setGexSide: setGexSideProp,
         hideControls = false,
     } = props;
 
@@ -108,6 +112,13 @@ const SpyChart = (props) => {
     const [internalIndicators, setInternalIndicators] = useState(defaultSpyIndicators);
     const indicators = indicatorsProp ?? internalIndicators;
     const setIndicators = setIndicatorsProp ?? setInternalIndicators;
+
+    const [internalGexMetric, setInternalGexMetric] = useState("gex");
+    const gexMetric = gexMetricProp ?? internalGexMetric;
+    const setGexMetric = setGexMetricProp ?? setInternalGexMetric;
+    const [internalGexSide, setInternalGexSide] = useState("net");
+    const gexSide = gexSideProp ?? internalGexSide;
+    const setGexSide = setGexSideProp ?? setInternalGexSide;
 
     const toggleIndicator = (id) => {
         setIndicators((prevIndicators) =>
@@ -245,56 +256,28 @@ const SpyChart = (props) => {
     //     }
     // }, [candleData[timeframe]]);
 
-    useEffect(() => {
-        const strikesIndicator = indicators.find((ind) => ind.id === "strikes");
-        if (!strikesIndicator) return; // Should not happen if initialized correctly
-
-        if (!getCurrentStrikeData || !pixiDataRef.current || !spyLevelOne?.lastPrice) return;
-
-        if (strikesIndicator.enabled) {
-            const data = getCurrentStrikeData();
-            const spyPrice = spyLevelOne.lastPrice;
-            const strikes = new drawStrikes(data, pixiDataRef, callsOrPuts, spyPrice);
-            strikes.drawAllStrikeLines();
-
-            // Update instanceRef in state
-            setIndicators((prevIndicators) => prevIndicators.map((ind) => (ind.id === "strikes" ? { ...ind, instanceRef: strikes } : ind)));
-
-            pixiDataRef.current.registerDrawFn(strikesIndicator.drawFunctionKey, strikes.drawAllStrikeLines.bind(strikes));
-
-            return () => {
-                pixiDataRef.current?.unregisterDrawFn(strikesIndicator.drawFunctionKey);
-                const currentStrikesInstance = indicators.find((ind) => ind.id === "strikes")?.instanceRef;
-                if (currentStrikesInstance && currentStrikesInstance.cleanup) {
-                    currentStrikesInstance.cleanup();
-                }
-                // Clear instanceRef in state on cleanup
-                setIndicators((prevIndicators) =>
-                    prevIndicators.map((ind) => (ind.id === "strikes" ? { ...ind, instanceRef: null } : ind))
-                );
-            };
-        } else if (!strikesIndicator.enabled) {
-            // If disabled, ensure it's cleaned up
-            pixiDataRef.current?.unregisterDrawFn(strikesIndicator.drawFunctionKey);
-            const currentStrikesInstance = indicators.find((ind) => ind.id === "strikes")?.instanceRef;
-            if (currentStrikesInstance && currentStrikesInstance.cleanup) {
-                currentStrikesInstance.cleanup();
-            }
-            // Clear instanceRef in state
-            setIndicators((prevIndicators) => prevIndicators.map((ind) => (ind.id === "strikes" ? { ...ind, instanceRef: null } : ind)));
-        }
-    }, [pixiDataRef.current, callsOrPuts, callsData, putsData, spyLevelOne]);
-
     const ohlcData = candleData[timeframe];
 
     const movingAverageIndicator = indicators.find((ind) => ind.id === "movingAverages");
     const vwapIndicator = indicators.find((ind) => ind.id === "vwap");
     const fibonacciIndicator = indicators.find((ind) => ind.id === "fibonacci");
+    const strikesIndicator = indicators.find((ind) => ind.id === "strikes");
+    const netGexEnabled = Boolean(indicators.find((ind) => ind.id === "gexTotal")?.enabled);
+    const gexFlowEnabled = Boolean(indicators.find((ind) => ind.id === "gexFlow")?.enabled);
+    const gexPaneEnabled = netGexEnabled || gexFlowEnabled;
 
-    // Rebuild only on a timeframe switch or when the first bars land - all three draw
+    // GenericPixiChart only reads lowerIndicators when it mounts, so the pane toggles are part
+    // of the chart's key and remount it
+    const chartKey = `${timeframe}|${netGexEnabled ? "net" : ""}|${gexFlowEnabled ? "flow" : ""}`;
+    const lowerIndicators = useMemo(
+        () => [...(netGexEnabled ? [netGexPane] : []), ...(gexFlowEnabled ? gexFlowPanes : [])],
+        [netGexEnabled, gexFlowEnabled]
+    );
+
+    // Rebuild only on a chart remount or when the first bars land - all three draw
     // classes recalculate themselves as new bars arrive, so keying on bar count would
     // tear down and rebuild every instance on every tick.
-    const indicatorDataKey = useMemo(() => `${timeframe}|${ohlcData?.length ? "ready" : "empty"}`, [timeframe, ohlcData]);
+    const indicatorDataKey = useMemo(() => `${chartKey}|${ohlcData?.length ? "ready" : "empty"}`, [chartKey, ohlcData]);
 
     useIndicator({
         indicator: movingAverageIndicator,
@@ -338,12 +321,64 @@ const SpyChart = (props) => {
         dependencies: [indicatorDataKey],
     });
 
+    const gex = useSpyGex(Socket, Boolean(strikesIndicator?.enabled) || gexPaneEnabled);
+    const gexDrawRef = useRef(null);
+
+    useIndicator({
+        indicator: strikesIndicator,
+        pixiDataRef,
+        createInstance: () => {
+            const instance = new DrawGexStrikes(pixiDataRef, strikesIndicator?.layer ?? 0);
+            instance.setData(gex, { metric: gexMetric, side: gexSide });
+            // useIndicator registers by drawFunctionKey ("drawAll" is taken by VWAP)
+            instance.drawGexStrikes = instance.drawAll;
+            gexDrawRef.current = instance;
+            return instance;
+        },
+        setIndicators,
+        dependencies: [indicatorDataKey],
+    });
+
+    // Feed each snapshot/patch and control change into the live instance
+    useEffect(() => {
+        const instance = gexDrawRef.current;
+        if (!instance?.container) return;
+        instance.setData(gex, { metric: gexMetric, side: gexSide });
+        instance.drawAll();
+    }, [gex, gexMetric, gexSide]);
+
+    // GEX panes read their values off each bar
+    useEffect(() => {
+        const chart = pixiDataRef.current;
+        if (!gexPaneEnabled || !chart?.ohlcDatas?.length) return;
+        stampGexTotals(chart.ohlcDatas, gex.totals, frameMs);
+        chart.draw();
+    }, [gex.totals, gexPaneEnabled, frameMs, indicatorDataKey]);
+
     return (
         <>
             {!hideControls && (
                 <>
                     <TimeframeSelector setTimeframe={setTimeframe} timeframe={timeframe} />
                     <IndicatorSelector indicators={indicators} toggleIndicator={toggleIndicator} />
+                    {strikesIndicator?.enabled && (
+                        <>
+                            <select value={gexMetric} onChange={(e) => setGexMetric(e.target.value)}>
+                                {GEX_METRICS.map((m) => (
+                                    <option key={m.value} value={m.value}>
+                                        {m.label}
+                                    </option>
+                                ))}
+                            </select>
+                            <select value={gexSide} onChange={(e) => setGexSide(e.target.value)}>
+                                {GEX_SIDES.map((s) => (
+                                    <option key={s.value} value={s.value}>
+                                        {s.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </>
+                    )}
                 </>
             )}
             {!ohlcData?.length ? (
@@ -351,7 +386,7 @@ const SpyChart = (props) => {
             ) : (
                 <GenericPixiChart
                     name="SpyChart"
-                    key={timeframe}
+                    key={chartKey}
                     ohlcDatas={ohlcData}
                     height={height}
                     symbol={symbol}
@@ -360,6 +395,7 @@ const SpyChart = (props) => {
                     barTypePeriod={barTypePeriod}
                     // loadData={loadData}
                     pixiDataRef={pixiDataRef}
+                    lowerIndicators={lowerIndicators}
                     tickSize={tickSize}
                     barSizeMs={frameMs}
                     barLabel="start"
